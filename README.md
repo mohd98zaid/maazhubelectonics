@@ -8,10 +8,10 @@ MaazHub is a dark-themed electronics storefront built with Vite, React, TypeScri
 
 ## Key Features
 
-- **Storefront & Catalog (`/`, `/products`, `/products/:id`):** Hero showcase, promotional cards, category chips with live counts, filter sidebar/mobile drawer (category, brand, INR price range, availability), search, sorting, pagination, Quick View dialog, and multi-image product gallery.
-- **Cart & WhatsApp Order Flow (`/cart`, `/checkout`, `/order-confirmation/:orderId`):** Zustand cart persisted in `localStorage`, 10-digit phone & address validation, `MHYYYYMMDDXXXX` order ID generation, local order saving, and prefilled WhatsApp checkout under 1,500 characters.
+- **Storefront & Catalog (`/`, `/products`, `/products/:id`):** Hero showcase, promotional cards, category chips with live counts, filter sidebar/mobile drawer (category, brand, AED price range, availability), search, sorting, pagination, Quick View dialog, and multi-image product gallery.
+- **Cart & WhatsApp Order Flow (`/cart`, `/checkout`, `/order-confirmation/:orderId`):** Zustand cart persisted in `localStorage`, UAE 9–10 digit phone & address validation, `MHYYYYMMDDXXXX` order ID generation, local order saving, and prefilled WhatsApp checkout under 1,500 characters.
 - **Seller Admin (`/admin`):** Passcode-protected portal with product add/edit/delete, browser-side `800px` image resizing & compression, JSON catalog export/import (`products.json`), and order status tracking (`New`, `Contacted`, `Completed`).
-- **Responsive & Accessible:** Built for `390px` (bottom `MobileTabBar` + 2-column grid), `768px`, and `1440px` (sticky `Navbar` + 4-column grid), with `44px` mobile touch targets and INR (`en-IN`) formatting.
+- **Responsive & Accessible:** Built for `390px` (bottom `MobileTabBar` + 2-column grid), `768px`, and `1440px` (sticky `Navbar` + 4-column grid), with `44px` mobile touch targets and UAE AED (`en-AE`) formatting.
 
 ## Tech Stack
 
@@ -43,7 +43,7 @@ Copy `.env.example` to `.env` at the project root:
 
 ```env
 # Seller WhatsApp number in international format (no '+' and no spaces)
-VITE_SELLER_WHATSAPP=919876543210
+VITE_SELLER_WHATSAPP=971501234567
 
 # Passcode for /admin (defaults to 'changeme' with a visible warning)
 VITE_ADMIN_PASSCODE=your-secure-passcode

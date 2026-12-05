@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Separator } from '@/components/ui/separator';
-import { formatINR } from '@/lib/site';
+import { formatAED } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 export interface SummaryLineItem {
@@ -21,7 +21,7 @@ export interface OrderSummaryCardProps {
 }
 
 /**
- * Reusable summary panel showing line items, INR subtotal/total, and primary action slot.
+ * Reusable summary panel showing line items, AED subtotal/total, and primary action slot.
  */
 export function OrderSummaryCard({
   title = 'Order Summary',
@@ -54,7 +54,7 @@ export function OrderSummaryCard({
                 <span className="text-text-muted">× {item.quantity}</span>
               </span>
               <span className="shrink-0 font-medium text-text-primary">
-                {formatINR(item.price * item.quantity)}
+                {formatAED(item.price * item.quantity)}
               </span>
             </li>
           ))}
@@ -67,7 +67,7 @@ export function OrderSummaryCard({
         <div className="flex items-center justify-between text-text-secondary">
           <span>Subtotal</span>
           <span className="font-medium text-text-primary">
-            {formatINR(subtotal)}
+            {formatAED(subtotal)}
           </span>
         </div>
         <div className="flex items-center justify-between text-text-secondary">
@@ -80,7 +80,7 @@ export function OrderSummaryCard({
 
       <div className="flex items-center justify-between">
         <span className="text-base font-semibold text-text-primary">Total</span>
-        <span className="text-h2 font-bold text-lime">{formatINR(total)}</span>
+        <span className="text-h2 font-bold text-lime">{formatAED(total)}</span>
       </div>
 
       {note ? (

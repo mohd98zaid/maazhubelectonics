@@ -1,5 +1,5 @@
 import {
-  formatINR,
+  formatAED,
   isDemoMode,
   SELLER_WHATSAPP,
   siteConfig,
@@ -43,14 +43,14 @@ export function buildOrderWhatsAppMessage(order: Order): string {
   ];
 
   const footerLines = [
-    `Total: INR ${formatINR(order.total)}`,
+    `Total: ${formatAED(order.total)}`,
     `Note: ${order.note && order.note.trim().length > 0 ? order.note.trim() : 'None'}`,
     `Website: ${siteConfig.domain}`,
   ];
 
   const itemLines = order.items.map(
     (item, index) =>
-      `${index + 1}. ${item.name} x ${item.quantity} = ${formatINR(item.price * item.quantity)}`,
+      `${index + 1}. ${item.name} x ${item.quantity} = ${formatAED(item.price * item.quantity)}`,
   );
 
   const fullMessage = [...headerLines, ...itemLines, ...footerLines].join('\n');
@@ -94,8 +94,8 @@ export function buildProductWhatsAppMessage(
     `Quick Order Inquiry from ${siteConfig.name} website`,
     `Product: ${product.name} (${product.brand})`,
     `Quantity: ${safeQty}`,
-    `Unit Price: INR ${formatINR(product.price)}`,
-    `Estimated Total: INR ${formatINR(product.price * safeQty)}`,
+    `Unit Price: ${formatAED(product.price)}`,
+    `Estimated Total: ${formatAED(product.price * safeQty)}`,
     `Availability: ${product.stockStatus}`,
     `Website: ${siteConfig.domain}`,
   ].join('\n');

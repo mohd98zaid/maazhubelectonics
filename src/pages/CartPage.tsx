@@ -9,13 +9,13 @@ import {
 } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Button } from '@/components/ui/button';
-import { formatINR, siteConfig } from '@/lib/site';
+import { formatAED, siteConfig } from '@/lib/site';
 import { useCatalog } from '@/lib/useCatalog';
 import { useCartStore } from '@/store/cartStore';
 
 /**
  * Shopping cart page displaying persisted cart line items, quantity controls,
- * remove actions, and INR order summary.
+ * remove actions, and AED order summary.
  */
 export function CartPage() {
   const { products } = useCatalog();
@@ -114,7 +114,7 @@ export function CartPage() {
                           {product.name}
                         </Link>
                         <p className="text-sm font-medium text-lime">
-                          {formatINR(product.price)} each
+                          {formatAED(product.price)} each
                         </p>
                       </div>
                     </div>
@@ -126,7 +126,7 @@ export function CartPage() {
                         label={`Quantity for ${product.name}`}
                       />
                       <p className="min-w-24 text-right text-base font-bold text-text-primary">
-                        {formatINR(lineTotal)}
+                        {formatAED(lineTotal)}
                       </p>
                       <button
                         type="button"

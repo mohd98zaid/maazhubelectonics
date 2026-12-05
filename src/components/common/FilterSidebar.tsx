@@ -25,7 +25,7 @@ export interface FilterSidebarProps {
 }
 
 /**
- * Filter sidebar for category, brand, INR price range, and stock availability.
+ * Filter sidebar for category, brand, AED price range, and stock availability.
  */
 export function FilterSidebar({
   filters,
@@ -152,7 +152,7 @@ export function FilterSidebar({
 
         <fieldset className="space-y-2.5">
           <legend className="text-sm font-semibold text-text-primary">
-            Price (INR)
+            Price (AED)
           </legend>
           <RadioGroup
             value={filters.priceRange}

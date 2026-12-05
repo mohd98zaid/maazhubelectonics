@@ -330,7 +330,7 @@ function ProductDetailView({ id }: { id?: string }) {
               <div className="flex items-start gap-3">
                 <Truck className="mt-0.5 size-5 shrink-0 text-lime" aria-hidden="true" />
                 <p>
-                  After placing your order, our team messages you directly on WhatsApp to confirm final availability, courier charges (or free local pickup), and UPI / bank transfer or cash-on-delivery options.
+                  After placing your order, our team messages you directly on WhatsApp to confirm final availability, UAE courier charges (or free local pickup in Dubai), and bank transfer, payment link, or cash-on-delivery options.
                 </p>
               </div>
             </TabsContent>
@@ -345,7 +345,7 @@ function ProductDetailView({ id }: { id?: string }) {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="rounded-card border border-border bg-surface-raised p-4">
                   <p className="text-sm font-semibold text-text-primary">
-                    Rohan K. — Bengaluru
+                    Tariq A. — Dubai
                   </p>
                   <p className="mt-1 text-caption text-text-secondary">
                     Quick WhatsApp confirmation and clean packaging. Gear matched the specs exactly.
@@ -353,7 +353,7 @@ function ProductDetailView({ id }: { id?: string }) {
                 </div>
                 <div className="rounded-card border border-border bg-surface-raised p-4">
                   <p className="text-sm font-semibold text-text-primary">
-                    Aarav M. — Mumbai
+                    Zaid M. — Abu Dhabi
                   </p>
                   <p className="mt-1 text-caption text-text-secondary">
                     Smooth trade-in and fast dispatch. Very responsive on WhatsApp.

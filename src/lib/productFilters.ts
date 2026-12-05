@@ -7,10 +7,10 @@ import type {
 
 export type PriceRangeKey =
   | 'all'
-  | 'under-10k'
-  | '10k-50k'
-  | '50k-100k'
-  | 'above-100k';
+  | 'under-500'
+  | '500-2000'
+  | '2000-5000'
+  | 'above-5000';
 
 export interface ProductFilterState {
   categories: ProductCategory[];
@@ -24,22 +24,22 @@ export const PRICE_RANGE_OPTIONS: Array<{
   label: string;
 }> = [
   { key: 'all', label: 'All Prices' },
-  { key: 'under-10k', label: 'Under ₹10,000' },
-  { key: '10k-50k', label: '₹10,000 – ₹50,000' },
-  { key: '50k-100k', label: '₹50,000 – ₹1,00,000' },
-  { key: 'above-100k', label: 'Above ₹1,00,000' },
+  { key: 'under-500', label: 'Under AED 500' },
+  { key: '500-2000', label: 'AED 500 – AED 2,000' },
+  { key: '2000-5000', label: 'AED 2,000 – AED 5,000' },
+  { key: 'above-5000', label: 'Above AED 5,000' },
 ];
 
 export function matchesPriceRange(price: number, range: PriceRangeKey): boolean {
   switch (range) {
-    case 'under-10k':
-      return price < 10000;
-    case '10k-50k':
-      return price >= 10000 && price <= 50000;
-    case '50k-100k':
-      return price > 50000 && price <= 100000;
-    case 'above-100k':
-      return price > 100000;
+    case 'under-500':
+      return price < 500;
+    case '500-2000':
+      return price >= 500 && price <= 2000;
+    case '2000-5000':
+      return price > 2000 && price <= 5000;
+    case 'above-5000':
+      return price > 5000;
     default:
       return true;
   }

@@ -7,7 +7,7 @@ trigger: always_on
 1. **Project Overview, Stack & Brand**
    - **Brand:** MaazHub (`maazhubelectonics.com`)
    - **Tagline:** Capture. Play. Repeat.
-   - **Domain & Catalog:** Cameras, lenses, gaming consoles, games, and accessories — buy, sell, and trade. Currency is INR (`en-IN` formatting via `formatINR` in `src/lib/site.ts`).
+   - **Domain & Catalog:** Cameras, lenses, gaming consoles, games, and accessories — buy, sell, and trade. Currency is UAE Dirham (`AED`, `en-AE` formatting via `formatAED` in `src/lib/site.ts`).
    - **Support Email:** `support@maazhubelectonics.com`
    - **Approved Stack:** Vite, React, TypeScript, Tailwind CSS, shadcn/ui, React Router, Zustand (cart state), Lucide React. Dark theme only.
 

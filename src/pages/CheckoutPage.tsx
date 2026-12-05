@@ -65,8 +65,8 @@ export function CheckoutPage() {
     if (customerName.trim().length < 2) {
       nextErrors.customerName = 'Please enter your full name.';
     }
-    if (!/^\d{10}$/.test(cleanedPhone)) {
-      nextErrors.phone = 'Enter a valid 10-digit mobile number.';
+    if (!/^\d{9,10}$/.test(cleanedPhone)) {
+      nextErrors.phone = 'Enter a valid 9 to 10-digit UAE mobile number.';
     }
     if (city.trim().length < 2) {
       nextErrors.city = 'Please enter your city.';
@@ -179,7 +179,7 @@ export function CheckoutPage() {
                     id="checkout-name"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="e.g. Aarav Sharma"
+                    placeholder="e.g. Tariq Al Mansoor"
                     aria-invalid={Boolean(errors.customerName)}
                     aria-describedby={
                       errors.customerName ? 'checkout-name-err' : undefined
@@ -197,7 +197,7 @@ export function CheckoutPage() {
                     htmlFor="checkout-phone"
                     className="block text-sm font-medium text-text-primary"
                   >
-                    Phone Number (10 digits) <span className="text-lime">*</span>
+                    Phone Number (UAE 9–10 digits) <span className="text-lime">*</span>
                   </label>
                   <Input
                     id="checkout-phone"
@@ -205,7 +205,7 @@ export function CheckoutPage() {
                     inputMode="numeric"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="e.g. 9876543210"
+                    placeholder="e.g. 0501234567"
                     aria-invalid={Boolean(errors.phone)}
                     aria-describedby={
                       errors.phone ? 'checkout-phone-err' : undefined
@@ -230,7 +230,7 @@ export function CheckoutPage() {
                   id="checkout-city"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="e.g. Bengaluru"
+                  placeholder="e.g. Dubai"
                   aria-invalid={Boolean(errors.city)}
                   aria-describedby={errors.city ? 'checkout-city-err' : undefined}
                 />
@@ -253,7 +253,7 @@ export function CheckoutPage() {
                   rows={3}
                   value={fullAddress}
                   onChange={(e) => setFullAddress(e.target.value)}
-                  placeholder="House / flat no., street, landmark, PIN code"
+                  placeholder="Villa / flat no., building, street, area, Emirate"
                   aria-invalid={Boolean(errors.fullAddress)}
                   aria-describedby={
                     errors.fullAddress ? 'checkout-address-err' : undefined

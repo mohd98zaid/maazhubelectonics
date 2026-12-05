@@ -37,7 +37,7 @@ import {
 } from '@/lib/productService';
 import {
   ADMIN_PASSCODE,
-  formatINR,
+  formatAED,
   isDefaultAdminPasscode,
   siteConfig,
 } from '@/lib/site';
@@ -186,7 +186,7 @@ export function AdminPage() {
       trimmedDesc.length < 4
     ) {
       setFormError(
-        'Please complete Product Name, a valid INR Price, and Description.',
+        'Please complete Product Name, a valid AED Price, and Description.',
       );
       return;
     }
@@ -558,7 +558,7 @@ export function AdminPage() {
 
                     <div className="space-y-1.5">
                       <label htmlFor="prod-price" className="text-caption font-medium text-text-secondary">
-                        Price (INR) *
+                        Price (AED) *
                       </label>
                       <Input
                         id="prod-price"
@@ -566,7 +566,7 @@ export function AdminPage() {
                         min={1}
                         value={form.price}
                         onChange={(e) => setForm({ ...form, price: e.target.value })}
-                        placeholder="e.g. 149990"
+                        placeholder="e.g. 6490"
                       />
                     </div>
 
@@ -574,7 +574,7 @@ export function AdminPage() {
                       <>
                         <div className="space-y-1.5">
                           <label htmlFor="prod-old-price" className="text-caption font-medium text-text-secondary">
-                            Old Price (Optional INR)
+                            Old Price (Optional AED)
                           </label>
                           <Input
                             id="prod-old-price"
@@ -582,7 +582,7 @@ export function AdminPage() {
                             min={1}
                             value={form.oldPrice}
                             onChange={(e) => setForm({ ...form, oldPrice: e.target.value })}
-                            placeholder="e.g. 169990"
+                            placeholder="e.g. 7190"
                           />
                         </div>
 
@@ -823,7 +823,7 @@ export function AdminPage() {
                                   ) : null}
                                 </div>
                                 <p className="text-caption text-text-secondary">
-                                  {product.brand} &bull; {formatINR(product.price)}
+                                  {product.brand} &bull; {formatAED(product.price)}
                                 </p>
                                 <p className="line-clamp-1 text-caption text-text-muted">
                                   {product.description}
@@ -947,7 +947,7 @@ export function AdminPage() {
                               .join(', ')}
                           </span>
                           <span className="text-base font-bold text-text-primary">
-                            Total: {formatINR(order.total)}
+                            Total: {formatAED(order.total)}
                           </span>
                         </div>
                       </article>

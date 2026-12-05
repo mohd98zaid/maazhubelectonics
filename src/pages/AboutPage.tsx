@@ -25,7 +25,7 @@ export function AboutPage() {
             </h1>
           </div>
           <p className="text-body text-text-secondary">
-            {siteConfig.name} ({siteConfig.domain}) is built for photographers, filmmakers, and gamers across India to buy, sell, and trade gear with transparent WhatsApp confirmation.
+            {siteConfig.name} ({siteConfig.domain}) is built for photographers, filmmakers, and gamers across the UAE to buy, sell, and trade gear with transparent WhatsApp confirmation.
           </p>
         </div>
 

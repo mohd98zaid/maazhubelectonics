@@ -1,5 +1,5 @@
 import { getDiscountPercent } from '@/lib/productService';
-import { formatINR } from '@/lib/site';
+import { formatAED } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 export interface PriceTagProps {
@@ -11,7 +11,7 @@ export interface PriceTagProps {
 }
 
 /**
- * Displays formatted INR currency with optional compare-at strike-through price and discount percent.
+ * Displays formatted AED currency with optional compare-at strike-through price and discount percent.
  */
 export function PriceTag({
   price,
@@ -30,11 +30,11 @@ export function PriceTag({
           size === 'lg' ? 'text-h1' : size === 'sm' ? 'text-sm' : 'text-base',
         )}
       >
-        {formatINR(price)}
+        {formatAED(price)}
       </span>
       {oldPrice && oldPrice > price ? (
         <span className="text-caption text-text-muted line-through">
-          {formatINR(oldPrice)}
+          {formatAED(oldPrice)}
         </span>
       ) : null}
       {showDiscountBadge && discount ? (

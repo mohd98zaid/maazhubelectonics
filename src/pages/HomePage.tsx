@@ -11,7 +11,7 @@ import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { formatINR, siteConfig } from '@/lib/site';
+import { formatAED, siteConfig } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
 import { useCartStore } from '@/store/cartStore';
@@ -127,7 +127,7 @@ export function HomePage() {
               <div className="min-w-0">
                 <p className="text-sm font-bold">{promoLens.name}</p>
                 <p className="text-caption opacity-85">
-                  Starting at {formatINR(promoLens.price)} — Tap to inspect
+                  Starting at {formatAED(promoLens.price)} — Tap to inspect
                 </p>
               </div>
               <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />
@@ -149,7 +149,7 @@ export function HomePage() {
                   </p>
                   <p className="text-caption text-text-muted">Starting at</p>
                   <p className="text-h2 font-bold text-text-primary">
-                    {formatINR(heroProduct.price)}
+                    {formatAED(heroProduct.price)}
                   </p>
                 </div>
               ) : null}
@@ -209,7 +209,7 @@ export function HomePage() {
                     {promoLens.shortSpecs}
                   </p>
                   <p className="text-base font-bold text-lime">
-                    {formatINR(promoLens.price)}
+                    {formatAED(promoLens.price)}
                   </p>
                 </div>
                 <div className="relative shrink-0">
@@ -238,7 +238,7 @@ export function HomePage() {
                     {promoConsole.name}
                   </p>
                   <p className="text-base font-bold text-lime">
-                    {formatINR(promoConsole.price)}
+                    {formatAED(promoConsole.price)}
                   </p>
                 </div>
                 <div className="relative shrink-0">

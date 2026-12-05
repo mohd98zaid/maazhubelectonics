@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import { formatINR, siteConfig } from '@/lib/site';
+import { formatAED, siteConfig } from '@/lib/site';
 
 interface SwatchItem {
   name: string;
@@ -64,7 +64,7 @@ export function KitPage() {
               <p className="max-w-2xl text-body text-text-secondary">
                 {siteConfig.description} Sample price formatting:{' '}
                 <span className="font-semibold text-text-primary">
-                  {formatINR(149990)}
+                  {formatAED(6490)}
                 </span>
               </p>
             </div>

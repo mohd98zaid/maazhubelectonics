@@ -14,7 +14,7 @@ const rawSellerWhatsApp = import.meta.env.VITE_SELLER_WHATSAPP?.trim();
 export const SELLER_WHATSAPP =
   rawSellerWhatsApp && rawSellerWhatsApp.length > 0
     ? rawSellerWhatsApp.replace(/[\s+()-]/g, '')
-    : '91XXXXXXXXXX';
+    : '971XXXXXXXXX';
 
 const rawAdminPasscode = import.meta.env.VITE_ADMIN_PASSCODE?.trim();
 export const ADMIN_PASSCODE =
@@ -28,8 +28,8 @@ export const isDemoMode = isPlaceholderWhatsApp;
 export const siteConfig = {
   ...siteMeta,
   currency: {
-    code: 'INR',
-    locale: 'en-IN',
+    code: 'AED',
+    locale: 'en-AE',
   },
   navLinks: [
     { label: 'New Arrivals', href: '/products?sort=newest' },
@@ -80,12 +80,10 @@ export const siteConfig = {
   ] satisfies FooterLinkGroup[],
 } as const;
 
-const inrFormatter = new Intl.NumberFormat(siteConfig.currency.locale, {
-  style: 'currency',
-  currency: siteConfig.currency.code,
+const aedNumberFormatter = new Intl.NumberFormat(siteConfig.currency.locale, {
   maximumFractionDigits: 0,
 });
 
-export function formatINR(amount: number): string {
-  return inrFormatter.format(amount);
+export function formatAED(amount: number): string {
+  return `AED ${aedNumberFormatter.format(Math.round(amount))}`;
 }

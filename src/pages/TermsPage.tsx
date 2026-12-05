@@ -36,7 +36,7 @@ export function TermsPage() {
               2. Pricing &amp; Payment
             </h2>
             <p>
-              All catalog prices are displayed in Indian Rupees (INR). Accepted payment methods (UPI, bank transfer, or cash on delivery where eligible) are finalized directly during WhatsApp confirmation.
+              All catalog prices are displayed in UAE Dirhams (AED). Accepted payment methods (bank transfer, payment link, or cash on delivery where eligible) are finalized directly during WhatsApp confirmation.
             </p>
           </section>
 

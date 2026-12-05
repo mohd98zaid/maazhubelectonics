@@ -86,10 +86,10 @@ export function ProductsPage() {
     const brands = parseCsvList<string>(searchParams.get('brand'));
     const rawPrice = searchParams.get('price');
     const priceRange: PriceRangeKey =
-      rawPrice === 'under-10k' ||
-      rawPrice === '10k-50k' ||
-      rawPrice === '50k-100k' ||
-      rawPrice === 'above-100k'
+      rawPrice === 'under-500' ||
+      rawPrice === '500-2000' ||
+      rawPrice === '2000-5000' ||
+      rawPrice === 'above-5000'
         ? rawPrice
         : 'all';
     const availability = parseCsvList<StockStatus>(
