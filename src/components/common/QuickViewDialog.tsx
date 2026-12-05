@@ -49,7 +49,7 @@ export function QuickViewDialog({
         onOpenChange(nextOpen);
       }}
     >
-      <DialogContent className="max-w-2xl rounded-card-lg border-border bg-surface p-6 text-text-primary">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-card-lg border-border bg-surface p-6 text-text-primary sm:max-w-3xl">
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{product.brand}</Badge>
@@ -103,9 +103,10 @@ export function QuickViewDialog({
                 />
               </div>
 
-              <div className="grid gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <Button
                   type="button"
+                  className="w-full"
                   disabled={isOutOfStock}
                   onClick={() => {
                     onAddToCart(product, quantity);
@@ -118,6 +119,7 @@ export function QuickViewDialog({
                 <Button
                   type="button"
                   variant="outline"
+                  className="w-full"
                   disabled={isOutOfStock}
                   onClick={() => {
                     const result = openProductWhatsApp(product, quantity);
