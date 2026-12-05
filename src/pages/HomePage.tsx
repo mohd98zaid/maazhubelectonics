@@ -316,13 +316,13 @@ export function HomePage() {
                 <Link
                   key={item.category}
                   to={`/products?category=${encodeURIComponent(item.category)}`}
-                  className="group flex items-center gap-3 rounded-card border border-border bg-surface p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="group flex items-center gap-2.5 rounded-card border border-border bg-surface p-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3 sm:p-3.5"
                 >
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-input bg-surface-raised text-lime transition-colors group-hover:bg-lime group-hover:text-on-lime">
-                    <Icon className="size-5" aria-hidden="true" />
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-input bg-surface-raised text-lime transition-colors group-hover:bg-lime group-hover:text-on-lime sm:size-10">
+                    <Icon className="size-4 sm:size-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-text-primary group-hover:text-lime">
+                    <p className="truncate text-xs font-semibold text-text-primary group-hover:text-lime sm:text-sm">
                       {item.category}
                     </p>
                     <p className="truncate text-caption text-text-muted">

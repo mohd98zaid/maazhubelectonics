@@ -45,7 +45,10 @@ export function OrderSummaryCard({
         <h2 className="text-h3 font-semibold text-text-primary">{title}</h2>
         {items && items.length > 0 ? (
           <span className="text-caption text-text-secondary">
-            {items.reduce((sum, item) => sum + item.quantity, 0)} items
+            {(() => {
+              const count = items.reduce((sum, item) => sum + item.quantity, 0);
+              return `${count} ${count === 1 ? 'item' : 'items'}`;
+            })()}
           </span>
         ) : null}
       </div>

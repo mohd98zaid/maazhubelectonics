@@ -355,7 +355,10 @@ export function CheckoutPage() {
                 <ul className="space-y-2 text-caption text-text-secondary">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
-                    <span>Your order receives an instant reference ID (`MH...`).</span>
+                    <span>
+                      Your order receives an instant reference ID (
+                      <code className="text-text-primary">MH...</code>).
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
