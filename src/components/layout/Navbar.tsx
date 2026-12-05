@@ -52,10 +52,10 @@ export function Navbar({ className }: NavbarProps) {
                 to={item.href}
                 onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
                 className={cn(
-                  'rounded-pill px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'rounded-pill px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isActive
-                    ? 'text-lime'
-                    : 'text-text-secondary hover:text-text-primary',
+                    ? 'bg-surface-raised text-lime'
+                    : 'text-text-secondary hover:bg-surface hover:text-text-primary',
                 )}
               >
                 {item.label}
@@ -65,6 +65,9 @@ export function Navbar({ className }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <span className="hidden rounded-pill border border-border bg-surface px-2.5 py-1 text-[11px] font-semibold tracking-wide text-text-secondary xl:inline-flex">
+            UAE &middot; AED
+          </span>
           {searchOpen ? (
             <form
               onSubmit={handleSearchSubmit}

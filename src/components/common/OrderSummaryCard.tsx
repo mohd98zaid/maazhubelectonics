@@ -8,6 +8,7 @@ export interface SummaryLineItem {
   name: string;
   price: number;
   quantity: number;
+  image?: string;
 }
 
 export interface OrderSummaryCardProps {
@@ -21,7 +22,7 @@ export interface OrderSummaryCardProps {
 }
 
 /**
- * Reusable summary panel showing line items, AED subtotal/total, and primary action slot.
+ * Reusable summary panel showing line items with optional thumbnails, AED subtotal/total, and primary action slot.
  */
 export function OrderSummaryCard({
   title = 'Order Summary',
@@ -40,20 +41,40 @@ export function OrderSummaryCard({
         className,
       )}
     >
-      <h2 className="text-h3 font-semibold text-text-primary">{title}</h2>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-h3 font-semibold text-text-primary">{title}</h2>
+        {items && items.length > 0 ? (
+          <span className="text-caption text-text-secondary">
+            {items.reduce((sum, item) => sum + item.quantity, 0)} items
+          </span>
+        ) : null}
+      </div>
 
       {items && items.length > 0 ? (
         <ul className="mt-4 space-y-3">
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex items-start justify-between gap-3 text-sm"
+              className="flex items-center justify-between gap-3 text-sm"
             >
-              <span className="text-text-secondary">
-                {item.name}{' '}
-                <span className="text-text-muted">× {item.quantity}</span>
-              </span>
-              <span className="shrink-0 font-medium text-text-primary">
+              <div className="flex min-w-0 items-center gap-3">
+                {item.image ? (
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="size-11 shrink-0 rounded-input border border-border bg-surface-raised object-cover"
+                  />
+                ) : null}
+                <div className="min-w-0">
+                  <p className="truncate font-medium text-text-primary">
+                    {item.name}
+                  </p>
+                  <p className="text-caption text-text-muted">
+                    Qty {item.quantity} &times; {formatAED(item.price)}
+                  </p>
+                </div>
+              </div>
+              <span className="shrink-0 font-semibold text-text-primary">
                 {formatAED(item.price * item.quantity)}
               </span>
             </li>
@@ -72,7 +93,9 @@ export function OrderSummaryCard({
         </div>
         <div className="flex items-center justify-between text-text-secondary">
           <span>Delivery &amp; Payment</span>
-          <span className="text-caption text-lime">Confirmed on WhatsApp</span>
+          <span className="text-caption font-medium text-lime">
+            Confirmed on WhatsApp
+          </span>
         </div>
       </div>
 
@@ -84,7 +107,9 @@ export function OrderSummaryCard({
       </div>
 
       {note ? (
-        <p className="mt-3 text-caption text-text-secondary">{note}</p>
+        <p className="mt-3 text-caption leading-relaxed text-text-secondary">
+          {note}
+        </p>
       ) : null}
 
       {footerAction ? <div className="mt-5 space-y-2.5">{footerAction}</div> : null}

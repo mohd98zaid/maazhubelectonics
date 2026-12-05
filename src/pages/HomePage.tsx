@@ -1,5 +1,18 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Search, Sparkles } from 'lucide-react';
+import { useMemo, useState, type FormEvent } from 'react';
+import {
+  Aperture,
+  ArrowRight,
+  ArrowUpRight,
+  Camera,
+  Disc3,
+  Gamepad2,
+  Headphones,
+  MessageCircle,
+  Repeat,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   PageMeta,
@@ -11,15 +24,28 @@ import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { getCategoryCounts } from '@/lib/productService';
 import { formatAED, siteConfig } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
 import { useCartStore } from '@/store/cartStore';
-import type { Product } from '@/types/store';
+import type { Product, ProductCategory } from '@/types/store';
+
+const CATEGORY_CARDS: Array<{
+  category: ProductCategory;
+  subtitle: string;
+  icon: typeof Camera;
+}> = [
+  { category: 'Cameras', subtitle: 'Mirrorless & Cinema', icon: Camera },
+  { category: 'Lenses', subtitle: 'Primes & Telephoto', icon: Aperture },
+  { category: 'Consoles', subtitle: 'PS5, Xbox & Handhelds', icon: Gamepad2 },
+  { category: 'Games', subtitle: 'Physical Editions', icon: Disc3 },
+  { category: 'Accessories', subtitle: 'Audio, Rigs & Controllers', icon: Headphones },
+];
 
 /**
- * Storefront landing page matching the desktop hero + promo cards + grids
- * and mobile app-style hero + promo banner + 2-column popular grid.
+ * Storefront landing page featuring desktop split hero + promo cards, category tiles,
+ * trust highlights, Today's Special & Popular rows, and mobile app-style layout.
  */
 export function HomePage() {
   const { products, isLoading } = useCatalog();
@@ -29,6 +55,11 @@ export function HomePage() {
 
   const [mobileSearch, setMobileSearch] = useState('');
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+
+  const categoryCounts = useMemo(
+    () => getCategoryCounts(products),
+    [products],
+  );
 
   const heroProduct = products[0];
   const promoLens = products.find((item) => item.id === 'mh-lns-001') ?? products[1];
@@ -71,7 +102,7 @@ export function HomePage() {
         description={siteConfig.description}
       />
 
-      <div className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6 md:py-8">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-6 sm:px-6 md:py-8">
         {/* Mobile App-Style Hero & Search (< md) */}
         <section className="space-y-4 md:hidden" aria-label="Featured storefront">
           <form onSubmit={handleMobileSearch} role="search" className="relative">
@@ -94,13 +125,13 @@ export function HomePage() {
               <div className="space-y-2.5">
                 <Badge>
                   <Sparkles aria-hidden="true" />
-                  Verified Gear
+                  UAE Gear Exchange
                 </Badge>
                 <h1 className="text-h2 font-bold leading-tight uppercase text-text-primary">
                   {siteConfig.tagline}
                 </h1>
                 <p className="text-caption text-text-secondary">
-                  Cameras, lenses &amp; consoles — order directly via WhatsApp.
+                  Cameras, lenses &amp; consoles — order via WhatsApp.
                 </p>
                 <Button asChild size="sm" className="min-h-11 px-5">
                   <Link to="/products">
@@ -143,26 +174,28 @@ export function HomePage() {
           <div className="relative flex flex-col justify-between overflow-hidden rounded-card-lg border border-border bg-surface p-8 md:col-span-8 lg:flex-row lg:items-center lg:gap-8">
             <div className="z-10 max-w-md space-y-4">
               {heroProduct ? (
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <p className="text-caption font-medium text-text-secondary">
                     {heroProduct.name}
                   </p>
-                  <p className="text-caption text-text-muted">Starting at</p>
-                  <p className="text-h2 font-bold text-text-primary">
-                    {formatAED(heroProduct.price)}
-                  </p>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-caption text-text-muted">Starting at</span>
+                    <span className="text-h2 font-bold text-text-primary">
+                      {formatAED(heroProduct.price)}
+                    </span>
+                  </div>
                 </div>
               ) : null}
 
-              <div className="space-y-2 pt-2">
-                <p className="text-sm font-medium text-lime">
-                  Media &amp; Gaming Exchange
+              <div className="space-y-2.5 pt-1">
+                <p className="text-sm font-semibold text-lime">
+                  Media &amp; Gaming Exchange · UAE
                 </p>
                 <h1 className="text-display font-bold uppercase tracking-tight text-text-primary">
                   {siteConfig.tagline}
                 </h1>
-                <p className="text-body text-text-secondary">
-                  Trade, buy, and upgrade professional cameras, lenses, and gaming gear with direct WhatsApp confirmation.
+                <p className="text-body leading-relaxed text-text-secondary">
+                  Trade, buy, and upgrade inspected cameras, lenses, and gaming gear across the UAE with direct WhatsApp confirmation.
                 </p>
               </div>
 
@@ -183,12 +216,12 @@ export function HomePage() {
               <div className="mt-6 shrink-0 lg:mt-0">
                 <Link
                   to={`/products/${heroProduct.id}`}
-                  className="block overflow-hidden rounded-card border border-border bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="group block overflow-hidden rounded-card border border-border bg-bg transition-colors hover:border-lime/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <img
                     src="./images/products/hero-gear.jpg"
                     alt={`${heroProduct.brand} ${heroProduct.name} and gaming controller`}
-                    className="h-64 w-full object-cover lg:w-80"
+                    className="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] lg:w-88"
                   />
                 </Link>
               </div>
@@ -199,10 +232,10 @@ export function HomePage() {
             {promoLens ? (
               <Link
                 to={`/products/${promoLens.id}`}
-                className="group flex items-center justify-between gap-4 rounded-card-lg border border-border bg-surface p-5 transition-colors hover:border-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex items-center justify-between gap-4 rounded-card-lg border border-border bg-surface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="space-y-2">
-                  <p className="text-h3 font-semibold text-text-primary group-hover:text-lime">
+                  <p className="text-h3 font-semibold text-text-primary transition-colors group-hover:text-lime">
                     {promoLens.name}
                   </p>
                   <p className="text-caption text-text-secondary">
@@ -218,7 +251,7 @@ export function HomePage() {
                     alt={promoLens.name}
                     className="size-24 rounded-input border border-border object-cover"
                   />
-                  <span className="mt-2 flex justify-end text-text-secondary group-hover:text-lime">
+                  <span className="mt-2 flex justify-end text-text-secondary transition-colors group-hover:text-lime">
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </span>
                 </div>
@@ -228,10 +261,10 @@ export function HomePage() {
             {promoConsole ? (
               <Link
                 to={`/products/${promoConsole.id}`}
-                className="group flex items-center justify-between gap-4 rounded-card-lg border border-border bg-surface p-5 transition-colors hover:border-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex items-center justify-between gap-4 rounded-card-lg border border-border bg-surface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="space-y-2">
-                  <p className="text-h3 font-semibold text-text-primary group-hover:text-lime">
+                  <p className="text-h3 font-semibold text-text-primary transition-colors group-hover:text-lime">
                     Next-Gen Console
                   </p>
                   <p className="text-caption text-text-secondary">
@@ -247,12 +280,58 @@ export function HomePage() {
                     alt={promoConsole.name}
                     className="size-24 rounded-input border border-border object-cover"
                   />
-                  <span className="mt-2 flex justify-end text-text-secondary group-hover:text-lime">
+                  <span className="mt-2 flex justify-end text-text-secondary transition-colors group-hover:text-lime">
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </span>
                 </div>
               </Link>
             ) : null}
+          </div>
+        </section>
+
+        {/* Browse by Category Strip */}
+        <section className="space-y-4" aria-labelledby="categories-heading">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="h-6 w-1 rounded-pill bg-lime" aria-hidden="true" />
+              <h2
+                id="categories-heading"
+                className="text-h3 font-bold uppercase tracking-wide text-text-primary"
+              >
+                Shop by Category
+              </h2>
+            </div>
+            <Link
+              to="/products"
+              className="text-caption font-medium text-text-secondary hover:text-lime"
+            >
+              All ({categoryCounts.All})
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {CATEGORY_CARDS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.category}
+                  to={`/products?category=${encodeURIComponent(item.category)}`}
+                  className="group flex items-center gap-3 rounded-card border border-border bg-surface p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-input bg-surface-raised text-lime transition-colors group-hover:bg-lime group-hover:text-on-lime">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-text-primary group-hover:text-lime">
+                      {item.category}
+                    </p>
+                    <p className="truncate text-caption text-text-muted">
+                      {categoryCounts[item.category]} items
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
@@ -291,6 +370,54 @@ export function HomePage() {
               ))}
             </div>
           )}
+        </section>
+
+        {/* MaazHub Storefront Guarantees */}
+        <section
+          aria-label="Storefront highlights"
+          className="grid gap-4 md:grid-cols-3"
+        >
+          <div className="flex items-start gap-3.5 rounded-card border border-border bg-surface p-5">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-pill bg-surface-raised text-lime">
+              <ShieldCheck className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="text-sm font-semibold text-text-primary">
+                Bench-Tested Hardware
+              </h3>
+              <p className="mt-1 text-caption text-text-secondary">
+                Every camera sensor, lens element, and console port is verified prior to dispatch.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3.5 rounded-card border border-border bg-surface p-5">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-pill bg-surface-raised text-lime">
+              <MessageCircle className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="text-sm font-semibold text-text-primary">
+                Direct WhatsApp Confirmation
+              </h3>
+              <p className="mt-1 text-caption text-text-secondary">
+                No checkout friction — confirm stock photos, Emirates delivery, and payment directly.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3.5 rounded-card border border-border bg-surface p-5">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-pill bg-surface-raised text-lime">
+              <Repeat className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="text-sm font-semibold text-text-primary">
+                Buy, Sell &amp; Trade-In
+              </h3>
+              <p className="mt-1 text-caption text-text-secondary">
+                Upgrade your body, glass, or console by trading in existing gear for instant credit.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* Popular Row */}

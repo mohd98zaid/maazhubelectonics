@@ -3,6 +3,7 @@ import { ArrowRight, ShoppingBag, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   EmptyState,
+  OrderProgressSteps,
   OrderSummaryCard,
   PageMeta,
   QuantityStepper,
@@ -55,6 +56,8 @@ export function CartPage() {
       />
 
       <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 md:py-8">
+        <OrderProgressSteps currentStep={1} />
+
         <div className="flex items-center gap-3">
           <span className="h-7 w-1 rounded-pill bg-lime" aria-hidden="true" />
           <h1 className="text-h1 font-bold text-text-primary">

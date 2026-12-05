@@ -17,7 +17,8 @@ export interface ProductCardProps {
 }
 
 /**
- * Storefront product card with studio image container, price/rating row, and quick actions.
+ * Storefront product card with studio image container, brand/rating meta row,
+ * AED price row, and quick actions.
  */
 export function ProductCard({
   product,
@@ -33,7 +34,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        'group flex flex-col justify-between rounded-card border border-border bg-surface p-3 transition-colors hover:border-text-muted sm:p-4',
+        'group flex flex-col justify-between rounded-card border border-border bg-surface p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime/50 sm:p-4',
         className,
       )}
     >
@@ -47,7 +48,7 @@ export function ProductCard({
               src={imageSrc}
               alt={`${product.brand} ${product.name}`}
               loading="lazy"
-              className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
             />
           </Link>
 
@@ -67,7 +68,7 @@ export function ProductCard({
               onClick={() => onAddToCart(product)}
               disabled={isOutOfStock}
               aria-label={`Add ${product.name} to cart`}
-              className="absolute top-2 right-2 inline-flex size-11 items-center justify-center rounded-pill border border-border bg-bg/90 text-text-primary transition-colors hover:border-lime hover:bg-lime hover:text-on-lime disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-9"
+              className="absolute top-2 right-2 inline-flex size-11 items-center justify-center rounded-pill border border-border bg-bg/90 text-text-primary shadow-sm transition-colors hover:border-lime hover:bg-lime hover:text-on-lime disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-9"
             >
               <ShoppingBag className="size-4" aria-hidden="true" />
             </button>
@@ -75,6 +76,13 @@ export function ProductCard({
         </div>
 
         <div className="mt-3 space-y-1">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-caption font-medium text-text-muted">
+              {product.brand}
+            </span>
+            <RatingStars rating={product.rating} className="shrink-0" />
+          </div>
+
           <Link
             to={`/products/${product.id}`}
             className="block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -83,6 +91,7 @@ export function ProductCard({
               {product.name}
             </h3>
           </Link>
+
           <p className="line-clamp-1 text-caption text-text-secondary">
             {product.shortSpecs}
           </p>
@@ -90,15 +99,12 @@ export function ProductCard({
       </div>
 
       <div className="mt-3 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <PriceTag
-            price={product.price}
-            oldPrice={product.oldPrice}
-            size="sm"
-            showDiscountBadge={false}
-          />
-          <RatingStars rating={product.rating} className="shrink-0" />
-        </div>
+        <PriceTag
+          price={product.price}
+          oldPrice={product.oldPrice}
+          size="sm"
+          showDiscountBadge={false}
+        />
 
         {showQuickView && onQuickView ? (
           <Button

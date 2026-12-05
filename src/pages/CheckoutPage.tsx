@@ -1,7 +1,18 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { ArrowLeft, MessageCircle, ShoppingBag } from 'lucide-react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  MapPin,
+  MessageCircle,
+  ShoppingBag,
+} from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { EmptyState, OrderSummaryCard, PageMeta } from '@/components/common';
+import {
+  EmptyState,
+  OrderProgressSteps,
+  OrderSummaryCard,
+  PageMeta,
+} from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,8 +20,17 @@ import { createAndSaveOrder } from '@/lib/orderService';
 import { isDemoMode, siteConfig } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
+import { cn } from '@/lib/utils';
 import { openOrderWhatsApp } from '@/lib/whatsapp';
 import { useCartStore } from '@/store/cartStore';
+
+const UAE_EMIRATE_CHIPS = [
+  'Dubai',
+  'Abu Dhabi',
+  'Sharjah',
+  'Ajman',
+  'Al Ain',
+] as const;
 
 interface CheckoutFormErrors {
   customerName?: string;
@@ -48,6 +68,7 @@ export function CheckoutPage() {
           name: product.name,
           price: product.price,
           quantity: cartItem.quantity,
+          image: product.images[0],
         };
       })
       .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
@@ -69,7 +90,7 @@ export function CheckoutPage() {
       nextErrors.phone = 'Enter a valid 9 to 10-digit UAE mobile number.';
     }
     if (city.trim().length < 2) {
-      nextErrors.city = 'Please enter your city.';
+      nextErrors.city = 'Please enter or select your Emirate / city.';
     }
     if (fullAddress.trim().length < 8) {
       nextErrors.fullAddress = 'Please enter your complete delivery address.';
@@ -123,6 +144,8 @@ export function CheckoutPage() {
       />
 
       <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 md:py-8">
+        <OrderProgressSteps currentStep={2} />
+
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="h-7 w-1 rounded-pill bg-lime" aria-hidden="true" />
@@ -150,7 +173,7 @@ export function CheckoutPage() {
             }
           />
         ) : (
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
             <form
               onSubmit={handleSubmit}
               noValidate
@@ -219,12 +242,12 @@ export function CheckoutPage() {
                 </div>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <label
                   htmlFor="checkout-city"
                   className="block text-sm font-medium text-text-primary"
                 >
-                  City <span className="text-lime">*</span>
+                  Emirate / City <span className="text-lime">*</span>
                 </label>
                 <Input
                   id="checkout-city"
@@ -234,6 +257,32 @@ export function CheckoutPage() {
                   aria-invalid={Boolean(errors.city)}
                   aria-describedby={errors.city ? 'checkout-city-err' : undefined}
                 />
+                <div
+                  className="flex flex-wrap items-center gap-2 pt-0.5"
+                  role="group"
+                  aria-label="Quick select UAE Emirate"
+                >
+                  {UAE_EMIRATE_CHIPS.map((emirate) => {
+                    const active = city.trim().toLowerCase() === emirate.toLowerCase();
+                    return (
+                      <button
+                        key={emirate}
+                        type="button"
+                        onClick={() => setCity(emirate)}
+                        aria-pressed={active}
+                        className={cn(
+                          'inline-flex min-h-9 items-center gap-1 rounded-pill border px-3 text-caption font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                          active
+                            ? 'border-lime bg-lime text-on-lime font-semibold'
+                            : 'border-border bg-surface-raised text-text-secondary hover:border-text-muted hover:text-text-primary',
+                        )}
+                      >
+                        <MapPin className="size-3" aria-hidden="true" />
+                        {emirate}
+                      </button>
+                    );
+                  })}
+                </div>
                 {errors.city ? (
                   <p id="checkout-city-err" className="text-caption text-danger">
                     {errors.city}
@@ -288,13 +337,36 @@ export function CheckoutPage() {
               </Button>
             </form>
 
-            <div className="lg:col-span-5">
+            <div className="space-y-4 lg:col-span-5">
               <OrderSummaryCard
                 items={summaryItems}
                 subtotal={total}
                 total={total}
-                note="Clicking Place Order on WhatsApp saves your order ID and opens WhatsApp with your prefilled item list."
+                note="Clicking Place Order on WhatsApp saves your order ID and prepares your prefilled item list."
               />
+
+              <aside
+                aria-label="What happens next"
+                className="space-y-2.5 rounded-card border border-border bg-surface p-5"
+              >
+                <h3 className="text-sm font-semibold text-text-primary">
+                  What happens next?
+                </h3>
+                <ul className="space-y-2 text-caption text-text-secondary">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
+                    <span>Your order receives an instant reference ID (`MH...`).</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
+                    <span>No card payment is charged online on this website.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
+                    <span>Delivery across Dubai &amp; UAE or pickup is arranged on WhatsApp.</span>
+                  </li>
+                </ul>
+              </aside>
             </div>
           </div>
         )}

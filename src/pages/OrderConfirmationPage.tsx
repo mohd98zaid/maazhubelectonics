@@ -1,12 +1,18 @@
 import { CheckCircle2, Info, MessageCircle, ShoppingBag } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { EmptyState, OrderSummaryCard, PageMeta } from '@/components/common';
+import {
+  EmptyState,
+  OrderProgressSteps,
+  OrderSummaryCard,
+  PageMeta,
+} from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getOrderById } from '@/lib/orderService';
 import { isDemoMode, siteConfig } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
+import { useCatalog } from '@/lib/useCatalog';
 import { buildOrderWhatsAppMessage, openOrderWhatsApp } from '@/lib/whatsapp';
 
 interface ConfirmationLocationState {
@@ -23,6 +29,7 @@ export function OrderConfirmationPage() {
   const location = useLocation();
   const state = (location.state as ConfirmationLocationState | null) ?? null;
   const { showToast } = useToast();
+  const { products } = useCatalog();
 
   const order = orderId ? getOrderById(orderId) : undefined;
 
@@ -48,6 +55,9 @@ export function OrderConfirmationPage() {
 
   const previewMessage = buildOrderWhatsAppMessage(order);
   const demoActive = state?.demoMode ?? isDemoMode;
+  const productImageMap = new Map(
+    products.map((product) => [product.id, product.images[0]]),
+  );
 
   const handleOpenWhatsApp = () => {
     const result = openOrderWhatsApp(order);
@@ -69,6 +79,8 @@ export function OrderConfirmationPage() {
       />
 
       <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
+        <OrderProgressSteps currentStep={3} />
+
         <section className="rounded-card-lg border border-border bg-surface p-6 text-center sm:p-8">
           <div className="mb-4 flex justify-center">
             <div className="inline-flex size-16 items-center justify-center rounded-pill bg-lime text-on-lime">
@@ -179,6 +191,7 @@ export function OrderConfirmationPage() {
               name: item.name,
               price: item.price,
               quantity: item.quantity,
+              image: productImageMap.get(item.productId),
             }))}
             subtotal={order.total}
             total={order.total}
