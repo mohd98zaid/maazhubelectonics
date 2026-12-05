@@ -17,6 +17,7 @@ function siteMetaHtmlPlugin(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/maazhubelectonics/',
   plugins: [react(), tailwindcss(), siteMetaHtmlPlugin()],
   resolve: {
     alias: {
