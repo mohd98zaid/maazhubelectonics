@@ -14,6 +14,7 @@ import { useToast } from '@/lib/toastContext';
 import { openProductWhatsApp } from '@/lib/whatsapp';
 import type { Product } from '@/types/store';
 import { PriceTag } from './PriceTag';
+import { ProductImageSlider } from './ProductImageSlider';
 import { QuantityStepper } from './QuantityStepper';
 import { RatingStars } from './RatingStars';
 
@@ -39,7 +40,6 @@ export function QuickViewDialog({
   if (!product) return null;
 
   const isOutOfStock = product.stockStatus === 'Out of Stock';
-  const imageSrc = product.images[0] ?? './images/products/angle-detail.svg';
 
   return (
     <Dialog
@@ -77,13 +77,11 @@ export function QuickViewDialog({
         </DialogHeader>
 
         <div className="grid gap-6 sm:grid-cols-2">
-          <div className="aspect-[4/3] overflow-hidden rounded-card bg-surface-raised">
-            <img
-              src={imageSrc}
-              alt={`${product.brand} ${product.name}`}
-              className="size-full object-cover"
-            />
-          </div>
+          <ProductImageSlider
+            key={`${product.id}-${open ? 'open' : 'closed'}`}
+            images={product.images}
+            alt={`${product.brand} ${product.name}`}
+          />
 
           <div className="flex flex-col justify-between gap-4">
             <div className="space-y-3">
