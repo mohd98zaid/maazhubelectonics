@@ -17,7 +17,7 @@ import { TermsPage } from '@/pages/TermsPage';
 export function App() {
   return (
     <ToastProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/products" element={<ProductsPage />} />
@@ -36,7 +36,7 @@ export function App() {
           <Route path="/kit" element={<KitPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
-      </BrowserRouter>
+      </HashRouter>
     </ToastProvider>
   );
 }
