@@ -1,15 +1,17 @@
-import { CheckCircle2, MessageCircle, ShoppingBag } from 'lucide-react';
+import { CheckCircle2, Info, MessageCircle, ShoppingBag } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { EmptyState, OrderSummaryCard, PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getOrderById } from '@/lib/orderService';
-import { siteConfig } from '@/lib/site';
-import { openOrderWhatsApp } from '@/lib/whatsapp';
+import { isDemoMode, siteConfig } from '@/lib/site';
+import { useToast } from '@/lib/toastContext';
+import { buildOrderWhatsAppMessage, openOrderWhatsApp } from '@/lib/whatsapp';
 
 interface ConfirmationLocationState {
   popupBlocked?: boolean;
+  demoMode?: boolean;
 }
 
 /**
@@ -20,6 +22,7 @@ export function OrderConfirmationPage() {
   const { orderId } = useParams<{ orderId: string }>();
   const location = useLocation();
   const state = (location.state as ConfirmationLocationState | null) ?? null;
+  const { showToast } = useToast();
 
   const order = orderId ? getOrderById(orderId) : undefined;
 
@@ -43,6 +46,21 @@ export function OrderConfirmationPage() {
     );
   }
 
+  const previewMessage = buildOrderWhatsAppMessage(order);
+  const demoActive = state?.demoMode ?? isDemoMode;
+
+  const handleOpenWhatsApp = () => {
+    const result = openOrderWhatsApp(order);
+    if (result.demoMode) {
+      showToast({
+        title: 'Demo Mode Active',
+        description:
+          'Real WhatsApp orders are disabled on this non-commercial demo.',
+        variant: 'info',
+      });
+    }
+  };
+
   return (
     <PageShell>
       <PageMeta
@@ -61,28 +79,60 @@ export function OrderConfirmationPage() {
             Order ID: {order.orderId}
           </Badge>
           <h1 className="text-h1 font-bold text-text-primary">
-            Order Saved! Send on WhatsApp
+            {demoActive
+              ? 'Demo Order Saved Locally'
+              : 'Order Saved! Send on WhatsApp'}
           </h1>
           <p className="mx-auto mt-2 max-w-xl text-body text-text-secondary">
-            Thank you, <span className="font-semibold text-text-primary">{order.customerName}</span>. Our seller will contact you on WhatsApp to confirm final pricing, payment method, and delivery timing.
+            {demoActive ? (
+              <>
+                Thank you,{' '}
+                <span className="font-semibold text-text-primary">
+                  {order.customerName}
+                </span>
+                . This public demo stores orders only in your browser and does
+                not transmit real orders or accept payments.
+              </>
+            ) : (
+              <>
+                Thank you,{' '}
+                <span className="font-semibold text-text-primary">
+                  {order.customerName}
+                </span>
+                . Our seller will contact you on WhatsApp to confirm final
+                pricing, payment method, and delivery timing.
+              </>
+            )}
           </p>
 
-          {state?.popupBlocked ? (
+          {demoActive ? (
+            <div className="mx-auto mt-4 flex max-w-lg items-start gap-2.5 rounded-input border border-border bg-surface-raised px-4 py-3 text-left text-caption text-text-secondary">
+              <Info
+                className="mt-0.5 size-4 shrink-0 text-lime"
+                aria-hidden="true"
+              />
+              <span>
+                Demo mode is active because{' '}
+                <code className="text-text-primary">VITE_SELLER_WHATSAPP</code>{' '}
+                is set to a placeholder. Generated message preview is shown
+                below.
+              </span>
+            </div>
+          ) : state?.popupBlocked ? (
             <p className="mx-auto mt-4 max-w-lg rounded-input border border-lime/50 bg-surface-raised px-4 py-3 text-sm text-lime">
-              Your browser blocked the WhatsApp popup window. Tap &ldquo;Open WhatsApp Again&rdquo; below to send your order message.
+              Your browser blocked the WhatsApp popup window. Tap &ldquo;Open
+              WhatsApp Again&rdquo; below to send your order message.
             </p>
           ) : null}
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <Button
-              type="button"
-              size="lg"
-              onClick={() => openOrderWhatsApp(order)}
-            >
-              <MessageCircle aria-hidden="true" />
-              Open WhatsApp Again
-            </Button>
-            <Button asChild variant="outline" size="lg">
+            {!demoActive ? (
+              <Button type="button" size="lg" onClick={handleOpenWhatsApp}>
+                <MessageCircle aria-hidden="true" />
+                Open WhatsApp Again
+              </Button>
+            ) : null}
+            <Button asChild variant={demoActive ? 'default' : 'outline'} size="lg">
               <Link to="/products">Continue Shopping</Link>
             </Button>
           </div>
@@ -96,7 +146,9 @@ export function OrderConfirmationPage() {
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between gap-2">
                 <dt className="text-text-secondary">Name</dt>
-                <dd className="font-medium text-text-primary">{order.customerName}</dd>
+                <dd className="font-medium text-text-primary">
+                  {order.customerName}
+                </dd>
               </div>
               <div className="flex justify-between gap-2">
                 <dt className="text-text-secondary">Phone</dt>
@@ -132,6 +184,15 @@ export function OrderConfirmationPage() {
             total={order.total}
           />
         </div>
+
+        <section className="space-y-2 rounded-card-lg border border-border bg-surface p-6">
+          <h2 className="text-h3 font-semibold text-text-primary">
+            WhatsApp Message Preview
+          </h2>
+          <pre className="overflow-x-auto whitespace-pre-wrap rounded-input border border-border bg-bg p-4 text-caption text-text-secondary">
+            {previewMessage}
+          </pre>
+        </section>
       </div>
     </PageShell>
   );

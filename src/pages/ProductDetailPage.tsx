@@ -249,7 +249,17 @@ export function ProductDetailPage() {
                   variant="outline"
                   size="lg"
                   disabled={isOutOfStock}
-                  onClick={() => openProductWhatsApp(product, quantity)}
+                  onClick={() => {
+                    const result = openProductWhatsApp(product, quantity);
+                    if (result.demoMode) {
+                      showToast({
+                        title: 'Demo Mode Active',
+                        description:
+                          'Direct WhatsApp ordering is disabled on this public demo. Use Add to Cart to test checkout.',
+                        variant: 'info',
+                      });
+                    }
+                  }}
                   className="border-lime/60 text-lime hover:border-lime hover:bg-lime hover:text-on-lime"
                 >
                   <MessageCircle aria-hidden="true" />

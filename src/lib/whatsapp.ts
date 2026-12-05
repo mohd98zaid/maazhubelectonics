@@ -1,22 +1,30 @@
-import { formatINR, SELLER_WHATSAPP, siteConfig } from '@/lib/site';
+import {
+  formatINR,
+  isDemoMode,
+  SELLER_WHATSAPP,
+  siteConfig,
+} from '@/lib/site';
 import type { Order, Product } from '@/types/store';
 
 const MAX_WHATSAPP_CHARS = 1500;
+
+export interface WhatsAppOpenResult {
+  url: string;
+  opened: boolean;
+  demoMode: boolean;
+}
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(message)}`;
 }
 
-export function openWhatsAppMessage(message: string): {
-  url: string;
-  opened: boolean;
-} {
+export function openWhatsAppMessage(message: string): WhatsAppOpenResult {
   const url = buildWhatsAppUrl(message);
-  if (typeof window === 'undefined') {
-    return { url, opened: false };
+  if (isDemoMode || typeof window === 'undefined') {
+    return { url, opened: false, demoMode: isDemoMode };
   }
   const popup = window.open(url, '_blank', 'noopener,noreferrer');
-  return { url, opened: Boolean(popup) };
+  return { url, opened: Boolean(popup), demoMode: false };
 }
 
 /**
@@ -69,14 +77,12 @@ export function buildOrderWhatsAppMessage(order: Order): string {
   return [...headerLines, ...keptLines, ...footerLines].join('\n');
 }
 
-export function openOrderWhatsApp(order: Order): {
-  url: string;
-  opened: boolean;
+export function openOrderWhatsApp(order: Order): WhatsAppOpenResult & {
   message: string;
 } {
   const message = buildOrderWhatsAppMessage(order);
-  const { url, opened } = openWhatsAppMessage(message);
-  return { url, opened, message };
+  const result = openWhatsAppMessage(message);
+  return { ...result, message };
 }
 
 export function buildProductWhatsAppMessage(

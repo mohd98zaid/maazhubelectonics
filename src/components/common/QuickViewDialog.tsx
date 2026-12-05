@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { useToast } from '@/lib/toastContext';
 import { openProductWhatsApp } from '@/lib/whatsapp';
 import type { Product } from '@/types/store';
 import { PriceTag } from './PriceTag';
@@ -33,6 +34,7 @@ export function QuickViewDialog({
   onAddToCart,
 }: QuickViewDialogProps) {
   const [quantity, setQuantity] = useState(1);
+  const { showToast } = useToast();
 
   if (!product) return null;
 
@@ -117,7 +119,17 @@ export function QuickViewDialog({
                   type="button"
                   variant="outline"
                   disabled={isOutOfStock}
-                  onClick={() => openProductWhatsApp(product, quantity)}
+                  onClick={() => {
+                    const result = openProductWhatsApp(product, quantity);
+                    if (result.demoMode) {
+                      showToast({
+                        title: 'Demo Mode Active',
+                        description:
+                          'Direct WhatsApp ordering is disabled on this public demo.',
+                        variant: 'info',
+                      });
+                    }
+                  }}
                 >
                   <MessageCircle aria-hidden="true" />
                   Buy on WhatsApp

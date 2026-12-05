@@ -802,7 +802,17 @@ export function AdminPage() {
                             <Button
                               type="button"
                               size="sm"
-                              onClick={() => openOrderWhatsApp(order)}
+                              onClick={() => {
+                                const result = openOrderWhatsApp(order);
+                                if (result.demoMode) {
+                                  showToast({
+                                    title: 'Demo Mode Active',
+                                    description:
+                                      'WhatsApp dispatch is disabled because no seller number is configured.',
+                                    variant: 'info',
+                                  });
+                                }
+                              }}
                             >
                               <MessageCircle aria-hidden="true" />
                               Resend on WhatsApp

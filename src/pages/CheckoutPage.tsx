@@ -6,7 +6,7 @@ import { PageShell } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { createAndSaveOrder } from '@/lib/orderService';
-import { siteConfig } from '@/lib/site';
+import { isDemoMode, siteConfig } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
 import { openOrderWhatsApp } from '@/lib/whatsapp';
@@ -100,15 +100,18 @@ export function CheckoutPage() {
     });
 
     clearCart();
-    const { opened } = openOrderWhatsApp(order);
+    const { opened, demoMode } = openOrderWhatsApp(order);
 
     showToast({
-      title: 'Order placed',
-      description: `Order ${order.orderId} saved. Opening WhatsApp...`,
+      title: demoMode ? 'Demo order recorded' : 'Order placed',
+      description: demoMode
+        ? `Demo order ${order.orderId} saved locally. Real WhatsApp orders are disabled in demo mode.`
+        : `Order ${order.orderId} saved. Opening WhatsApp...`,
+      variant: demoMode ? 'info' : 'success',
     });
 
     navigate(`/order-confirmation/${order.orderId}`, {
-      state: { popupBlocked: !opened },
+      state: { popupBlocked: !opened && !demoMode, demoMode },
     });
   };
 
@@ -158,7 +161,9 @@ export function CheckoutPage() {
                   Contact &amp; Delivery Details
                 </h2>
                 <p className="text-caption text-text-secondary">
-                  No account or online payment needed. We will message you on WhatsApp to confirm price, payment, and dispatch.
+                  {isDemoMode
+                    ? 'Non-commercial demo mode: orders are saved only in your browser and are not transmitted to a live seller.'
+                    : 'No account or online payment needed. We will message you on WhatsApp to confirm price, payment, and dispatch.'}
                 </p>
               </div>
 

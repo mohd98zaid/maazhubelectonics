@@ -21,7 +21,9 @@ export const ADMIN_PASSCODE =
   rawAdminPasscode && rawAdminPasscode.length > 0 ? rawAdminPasscode : 'changeme';
 
 export const isDefaultAdminPasscode = ADMIN_PASSCODE === 'changeme';
-export const isPlaceholderWhatsApp = SELLER_WHATSAPP.includes('X');
+export const isPlaceholderWhatsApp =
+  SELLER_WHATSAPP.includes('X') || !/^\d{8,15}$/.test(SELLER_WHATSAPP);
+export const isDemoMode = isPlaceholderWhatsApp;
 
 export const siteConfig = {
   ...siteMeta,

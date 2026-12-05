@@ -4,6 +4,7 @@ import { PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { siteConfig } from '@/lib/site';
+import { useToast } from '@/lib/toastContext';
 import { openGeneralWhatsApp } from '@/lib/whatsapp';
 
 /**
@@ -12,6 +13,7 @@ import { openGeneralWhatsApp } from '@/lib/whatsapp';
 export function ContactPage() {
   const [searchParams] = useSearchParams();
   const topic = searchParams.get('topic') ?? undefined;
+  const { showToast } = useToast();
 
   return (
     <PageShell>
@@ -49,7 +51,17 @@ export function ContactPage() {
             <Button
               type="button"
               size="lg"
-              onClick={() => openGeneralWhatsApp(topic)}
+              onClick={() => {
+                const result = openGeneralWhatsApp(topic);
+                if (result.demoMode) {
+                  showToast({
+                    title: 'Demo Mode Active',
+                    description:
+                      'WhatsApp dispatch is disabled on this non-commercial demo.',
+                    variant: 'info',
+                  });
+                }
+              }}
             >
               <MessageCircle aria-hidden="true" />
               Message on WhatsApp
