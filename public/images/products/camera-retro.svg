@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="32" fill="#F4F4F5"/>
+  <rect x="190" y="185" width="420" height="250" rx="22" fill="#27272A"/>
+  <rect x="190" y="185" width="420" height="65" rx="14" fill="#D4D4D8"/>
+  <rect x="285" y="145" width="170" height="45" rx="10" fill="#D4D4D8"/>
+  <circle cx="240" cy="175" r="16" fill="#18181B"/>
+  <circle cx="540" cy="175" r="20" fill="#18181B" stroke="#C6F135" stroke-width="3"/>
+  <circle cx="400" cy="315" r="95" fill="#09090B" stroke="#52525B" stroke-width="8"/>
+  <circle cx="400" cy="315" r="65" fill="#18181B"/>
+  <circle cx="385" cy="298" r="12" fill="#FFFFFF" fill-opacity="0.25"/>
+  <text x="400" y="510" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#52525B">RANGEFINDER BODY</text>
+</svg>

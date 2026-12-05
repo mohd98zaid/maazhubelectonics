@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="32" fill="#E4E4E7"/>
+  <rect x="190" y="140" width="420" height="290" rx="28" fill="#18181B" stroke="#C6F135" stroke-width="4"/>
+  <circle cx="400" cy="285" r="78" fill="#27272A"/>
+  <path d="M368 285L392 309L438 261" stroke="#C6F135" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="510" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#3F3F46">INSPECTED BOX &amp; DETAIL</text>
+</svg>

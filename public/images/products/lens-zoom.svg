@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="32" fill="#F4F4F5"/>
+  <rect x="175" y="185" width="450" height="220" rx="32" fill="#18181B"/>
+  <rect x="235" y="185" width="95" height="220" fill="#27272A"/>
+  <rect x="380" y="185" width="110" height="220" fill="#27272A"/>
+  <rect x="540" y="185" width="18" height="220" fill="#EF4444"/>
+  <rect x="572" y="185" width="10" height="220" fill="#C6F135"/>
+  <ellipse cx="175" cy="295" rx="32" ry="108" fill="#09090B" stroke="#3F3F46" stroke-width="8"/>
+  <text x="400" y="510" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#52525B">TELEPHOTO ZOOM LENS</text>
+</svg>

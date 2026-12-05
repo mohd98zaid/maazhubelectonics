@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="18" fill="#0B0B0B" />
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="#262626" stroke-width="2" />
+  <text x="10" y="41" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="24" fill="#FFFFFF">M</text>
+  <text x="32" y="41" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="24" fill="#C6F135">H</text>
+</svg>

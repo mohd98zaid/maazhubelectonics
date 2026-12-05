@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="32" fill="#F4F4F5"/>
+  <circle cx="400" cy="275" r="145" fill="#18181B" stroke="#27272A" stroke-width="14"/>
+  <circle cx="400" cy="275" r="106" fill="#F4F4F5"/>
+  <circle cx="400" cy="275" r="46" fill="#18181B" stroke="#C6F135" stroke-width="5"/>
+  <rect x="260" y="263" width="280" height="24" rx="12" fill="#27272A"/>
+  <rect x="388" y="275" width="24" height="140" rx="12" fill="#27272A"/>
+  <text x="400" y="515" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#52525B">SIM RACING &amp; RIG</text>
+</svg>

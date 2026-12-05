@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="32" fill="#F4F4F5"/>
+  <rect x="265" y="115" width="270" height="350" rx="20" fill="#18181B"/>
+  <rect x="265" y="115" width="270" height="44" rx="12" fill="#C6F135"/>
+  <rect x="295" y="185" width="210" height="170" rx="14" fill="#27272A"/>
+  <circle cx="400" cy="270" r="46" fill="#18181B" stroke="#C6F135" stroke-width="4"/>
+  <circle cx="400" cy="270" r="16" fill="#C6F135"/>
+  <rect x="295" y="380" width="140" height="18" rx="9" fill="#3F3F46"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#52525B">GAME EDITION</text>
+</svg>

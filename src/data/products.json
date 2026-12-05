@@ -1,0 +1,645 @@
+[
+  {
+    "id": "mh-cam-001",
+    "name": "Alpha A7 IV Mirrorless Camera",
+    "brand": "Sony",
+    "category": "Cameras",
+    "price": 179990,
+    "oldPrice": 209990,
+    "rating": 4.9,
+    "shortSpecs": "33 MP Full-Frame | 4K 60p | 5-Axis IBIS",
+    "description": "Hybrid full-frame mirrorless body engineered for commercial photography and 10-bit 4K video creators. Inspected by MaazHub technicians with clean sensor and shutter verification.",
+    "images": [
+      "/images/products/cam-mirrorless-black.jpg",
+      "/images/products/hero-gear.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Hero Featured", "Bestseller"],
+    "createdAt": "2026-12-05T10:00:00.000Z"
+  },
+  {
+    "id": "mh-cam-002",
+    "name": "Alpha A7 III Mirrorless Camera",
+    "brand": "Sony",
+    "category": "Cameras",
+    "price": 119990,
+    "oldPrice": 149990,
+    "rating": 4.6,
+    "shortSpecs": "24.2 MP Full-Frame | 4K Video | IBIS",
+    "description": "Dependable full-frame workhorse with 693-point phase-detection AF, dual SD card slots, and crisp low-light performance.",
+    "images": [
+      "/images/products/cam-mirrorless-black.jpg",
+      "/images/products/lens-prime-black.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Today's Special", "Limited Stock"],
+    "createdAt": "2026-12-04T10:00:00.000Z"
+  },
+  {
+    "id": "mh-cam-003",
+    "name": "EOS R6 Mark II Body",
+    "brand": "Canon",
+    "category": "Cameras",
+    "price": 169990,
+    "oldPrice": 194990,
+    "rating": 4.7,
+    "shortSpecs": "24.2 MP | 4K 60p | In-Body IS",
+    "description": "High-speed full-frame mirrorless camera featuring 40 fps electronic burst shooting and intelligent subject tracking.",
+    "images": [
+      "/images/products/cam-mirrorless-black.jpg",
+      "/images/products/lens-tele-zoom.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Bestseller"],
+    "createdAt": "2026-12-03T10:00:00.000Z"
+  },
+  {
+    "id": "mh-cam-004",
+    "name": "X-T5 APS-C Mirrorless Body",
+    "brand": "Fujifilm",
+    "category": "Cameras",
+    "price": 154990,
+    "rating": 4.6,
+    "shortSpecs": "40.2 MP APS-C | 6.2K Video | Classic Design",
+    "description": "Tactile dial-driven APS-C camera with classic Film Simulation modes and compact weather-sealed magnesium chassis.",
+    "images": [
+      "/images/products/cam-retro-silver.jpg",
+      "/images/products/lens-prime-black.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["For Creators"],
+    "createdAt": "2026-12-02T10:00:00.000Z"
+  },
+  {
+    "id": "mh-cam-005",
+    "name": "FX30 Cinema Line Camera",
+    "brand": "Sony",
+    "category": "Cameras",
+    "price": 144990,
+    "oldPrice": 159990,
+    "rating": 4.8,
+    "shortSpecs": "Super 35 | S-Cinetone | 4K 120p",
+    "description": "Dedicated compact cinema camera with active cooling, dual base ISO, and cage-ready mounting points.",
+    "images": [
+      "/images/products/cam-cinema-rig.jpg",
+      "/images/products/lens-tele-zoom.jpg"
+    ],
+    "stockStatus": "Pre Order",
+    "tags": ["Pre Order"],
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "mh-cam-006",
+    "name": "Z8 Full-Frame Mirrorless Body",
+    "brand": "Nikon",
+    "category": "Cameras",
+    "price": 289990,
+    "oldPrice": 319990,
+    "rating": 4.9,
+    "shortSpecs": "45.7 MP Stacked | 8K 60p | 120 fps Burst",
+    "description": "Flagship stacked-sensor hybrid camera delivering blackout-free shooting and internal 12-bit RAW video.",
+    "images": [
+      "/images/products/cam-mirrorless-black.jpg",
+      "/images/products/cam-cinema-rig.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Pro Flagship"],
+    "createdAt": "2026-11-30T10:00:00.000Z"
+  },
+  {
+    "id": "mh-cam-007",
+    "name": "EOS R5 Mark II Mirrorless",
+    "brand": "Canon",
+    "category": "Cameras",
+    "price": 329990,
+    "oldPrice": 359990,
+    "rating": 4.9,
+    "shortSpecs": "45 MP Stacked | Eye Control AF | 8K RAW",
+    "description": "Next-gen Canon hybrid body built for wildlife, studio fashion, and broadcast cinema workflows.",
+    "images": [
+      "/images/products/cam-cinema-rig.jpg",
+      "/images/products/cam-mirrorless-black.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Pro Flagship"],
+    "createdAt": "2026-11-29T10:00:00.000Z"
+  },
+  {
+    "id": "mh-cam-008",
+    "name": "X100VI Compact Rangefinder",
+    "brand": "Fujifilm",
+    "category": "Cameras",
+    "price": 159990,
+    "rating": 4.8,
+    "shortSpecs": "40.2 MP | 23mm F2 Fixed | 6-Stop IBIS",
+    "description": "Pocketable street photography icon featuring classic silver dials, built-in ND filter, and hybrid optical viewfinder.",
+    "images": [
+      "/images/products/cam-retro-silver.jpg",
+      "/images/products/hero-gear.jpg"
+    ],
+    "stockStatus": "Pre Order",
+    "tags": ["Popular", "Limited Stock"],
+    "createdAt": "2026-11-28T10:00:00.000Z"
+  },
+  {
+    "id": "mh-lns-001",
+    "name": "Creator Lens 50mm F1.8",
+    "brand": "Sony",
+    "category": "Lenses",
+    "price": 21990,
+    "oldPrice": 25990,
+    "rating": 4.7,
+    "shortSpecs": "For Portraits & Video | Fast F1.8 Aperture",
+    "description": "Lightweight standard prime delivering smooth bokeh and sharp edge-to-edge clarity for portraits and travel reels.",
+    "images": [
+      "/images/products/lens-prime-black.jpg",
+      "/images/products/cam-mirrorless-black.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Promo", "Bestseller"],
+    "createdAt": "2026-12-05T09:00:00.000Z"
+  },
+  {
+    "id": "mh-lns-002",
+    "name": "Zoom Lens 24-70mm F2.8 GM",
+    "brand": "Sony",
+    "category": "Lenses",
+    "price": 109990,
+    "oldPrice": 139990,
+    "rating": 4.5,
+    "shortSpecs": "Professional Zoom | AF | Weather Sealed",
+    "description": "Flagship constant-aperture standard zoom covering wide landscapes to tight portraits with quiet linear autofocus.",
+    "images": [
+      "/images/products/lens-tele-zoom.jpg",
+      "/images/products/lens-prime-black.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Today's Special", "Limited Time Deal"],
+    "createdAt": "2026-12-04T09:00:00.000Z"
+  },
+  {
+    "id": "mh-lns-003",
+    "name": "RF 70-200mm F2.8L IS USM",
+    "brand": "Canon",
+    "category": "Lenses",
+    "price": 269990,
+    "rating": 4.7,
+    "shortSpecs": "Telephoto Zoom | 5-Stop IS | Weather Sealed",
+    "description": "Collapsible professional telephoto zoom built for weddings, sports, and compressed studio portraiture.",
+    "images": [
+      "/images/products/lens-tele-zoom.jpg",
+      "/images/products/cam-mirrorless-black.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Pro Gear"],
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "mh-lns-004",
+    "name": "FE 85mm F1.8 Portrait Prime",
+    "brand": "Sony",
+    "category": "Lenses",
+    "price": 44990,
+    "oldPrice": 49990,
+    "rating": 4.5,
+    "shortSpecs": "Portrait Lens | Sharp & Light",
+    "description": "Compact mid-telephoto prime with circular 9-blade aperture and customizable focus hold button.",
+    "images": [
+      "/images/products/lens-prime-black.jpg",
+      "/images/products/cam-retro-silver.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Popular"],
+    "createdAt": "2026-12-02T09:00:00.000Z"
+  },
+  {
+    "id": "mh-lns-005",
+    "name": "Art Prime Lens 35mm F1.4",
+    "brand": "Sigma",
+    "category": "Lenses",
+    "price": 54990,
+    "oldPrice": 64990,
+    "rating": 4.7,
+    "shortSpecs": "Ultra Sharp | Low Light | Art Series",
+    "description": "Bright wide-standard prime designed for documentary, street, and cinematic handheld work.",
+    "images": [
+      "/images/products/lens-prime-black.jpg",
+      "/images/products/cam-cinema-rig.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Popular", "For Creators"],
+    "createdAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "mh-lns-006",
+    "name": "FE 20mm F1.8 G Ultra-Wide",
+    "brand": "Sony",
+    "category": "Lenses",
+    "price": 69990,
+    "oldPrice": 79990,
+    "rating": 4.8,
+    "shortSpecs": "Ultra-Wide | Gimbal Friendly | 373g",
+    "description": "Featherweight ultra-wide prime ideal for vlogging, architecture, astrophotography, and gimbal stabilization.",
+    "images": [
+      "/images/products/lens-prime-black.jpg",
+      "/images/products/hero-gear.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["For Creators"],
+    "createdAt": "2026-11-27T09:00:00.000Z"
+  },
+  {
+    "id": "mh-lns-007",
+    "name": "XF 56mm F1.2 R WR Portrait",
+    "brand": "Fujifilm",
+    "category": "Lenses",
+    "price": 78990,
+    "oldPrice": 89990,
+    "rating": 4.9,
+    "shortSpecs": "85mm Equiv | F1.2 Aperture | Weather Sealed",
+    "description": "Fast portrait prime engineered for Fujifilm X-mount sensors with dreamy background separation.",
+    "images": [
+      "/images/products/lens-prime-black.jpg",
+      "/images/products/cam-retro-silver.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Bestseller"],
+    "createdAt": "2026-11-26T09:00:00.000Z"
+  },
+  {
+    "id": "mh-con-001",
+    "name": "PlayStation 5 Console (1 TB)",
+    "brand": "PlayStation",
+    "category": "Consoles",
+    "price": 54990,
+    "oldPrice": 59990,
+    "rating": 4.8,
+    "shortSpecs": "4K Gaming | DualSense | Ultra-Fast SSD",
+    "description": "Sony PlayStation 5 Disc Edition with 1 TB NVMe storage, 120Hz output support, and DualSense wireless controller.",
+    "images": [
+      "/images/products/console-ps-tower.jpg",
+      "/images/products/acc-controller.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Today's Special", "Promo", "Free Delivery"],
+    "createdAt": "2026-12-05T08:00:00.000Z"
+  },
+  {
+    "id": "mh-con-002",
+    "name": "Xbox Series X (1 TB)",
+    "brand": "Xbox",
+    "category": "Consoles",
+    "price": 49990,
+    "rating": 4.5,
+    "shortSpecs": "4K Gaming | 120 FPS | Game Pass Ready",
+    "description": "True 4K console gaming powerhouse with Quick Resume, Dolby Vision support, and matte obsidian chassis.",
+    "images": [
+      "/images/products/console-tower.svg",
+      "/images/products/hero-gear.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Bestseller"],
+    "createdAt": "2026-12-04T08:00:00.000Z"
+  },
+  {
+    "id": "mh-con-003",
+    "name": "Switch OLED Model",
+    "brand": "Nintendo",
+    "category": "Consoles",
+    "price": 31990,
+    "oldPrice": 35990,
+    "rating": 4.8,
+    "shortSpecs": "7-inch OLED Screen | Docked & Handheld",
+    "description": "Vibrant 7-inch OLED handheld console with wide adjustable stand, 64 GB internal storage, and LAN dock.",
+    "images": [
+      "/images/products/console-handheld.svg",
+      "/images/products/angle-detail.svg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Popular"],
+    "createdAt": "2026-12-03T08:00:00.000Z"
+  },
+  {
+    "id": "mh-con-004",
+    "name": "Steam Deck OLED (512 GB)",
+    "brand": "Valve",
+    "category": "Consoles",
+    "price": 58990,
+    "rating": 4.9,
+    "shortSpecs": "90Hz HDR OLED | 512 GB NVMe | Wi-Fi 6E",
+    "description": "Portable PC gaming powerhouse with high-contrast HDR OLED display, quiet thermals, and long-lasting battery.",
+    "images": [
+      "/images/products/console-handheld.svg",
+      "/images/products/angle-detail.svg"
+    ],
+    "stockStatus": "Pre Order",
+    "tags": ["Pre Order"],
+    "createdAt": "2026-12-02T08:00:00.000Z"
+  },
+  {
+    "id": "mh-con-005",
+    "name": "PlayStation 5 Slim Digital (1 TB)",
+    "brand": "PlayStation",
+    "category": "Consoles",
+    "price": 44990,
+    "oldPrice": 47990,
+    "rating": 4.7,
+    "shortSpecs": "Slim Chassis | 1 TB SSD | Digital Edition",
+    "description": "Streamlined digital-first PS5 edition for instant library downloads and whisper-quiet living room setup.",
+    "images": [
+      "/images/products/console-ps-tower.jpg",
+      "/images/products/acc-controller.jpg"
+    ],
+    "stockStatus": "Out of Stock",
+    "tags": ["Limited Stock"],
+    "createdAt": "2026-12-01T08:00:00.000Z"
+  },
+  {
+    "id": "mh-con-006",
+    "name": "PlayStation 5 Pro (2 TB)",
+    "brand": "PlayStation",
+    "category": "Consoles",
+    "price": 69990,
+    "oldPrice": 74990,
+    "rating": 4.9,
+    "shortSpecs": "2 TB SSD | Ray Tracing | AI Upscaling",
+    "description": "Enhanced PS5 Pro hardware delivering locked 60 FPS ray-traced 4K visuals and expanded 2 TB storage.",
+    "images": [
+      "/images/products/console-ps-tower.jpg",
+      "/images/products/hero-gear.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["New Arrival"],
+    "createdAt": "2026-11-30T08:00:00.000Z"
+  },
+  {
+    "id": "mh-con-007",
+    "name": "ROG Ally X Handheld (1 TB)",
+    "brand": "ASUS",
+    "category": "Consoles",
+    "price": 79990,
+    "oldPrice": 84990,
+    "rating": 4.7,
+    "shortSpecs": "120Hz VRR | 24 GB RAM | 80Wh Battery",
+    "description": "High-end Windows handheld with upgraded 80Wh battery, dual USB-C ports, and full-size M.2 2280 SSD support.",
+    "images": [
+      "/images/products/console-handheld.svg",
+      "/images/products/hero-gear.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Portable PC"],
+    "createdAt": "2026-11-27T08:00:00.000Z"
+  },
+  {
+    "id": "mh-gam-001",
+    "name": "Spider-Man 2 PS5 Edition",
+    "brand": "PlayStation",
+    "category": "Games",
+    "price": 3990,
+    "oldPrice": 4999,
+    "rating": 4.9,
+    "shortSpecs": "PS5 Disc | DualSense Haptics | 60 FPS",
+    "description": "Sealed physical PS5 copy featuring fast travel across New York and dynamic DualSense trigger feedback.",
+    "images": [
+      "/images/products/game-case-collection.jpg",
+      "/images/products/console-ps-tower.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Bestseller"],
+    "createdAt": "2026-12-05T07:00:00.000Z"
+  },
+  {
+    "id": "mh-gam-002",
+    "name": "Elden Ring Shadow Edition (PS5)",
+    "brand": "PlayStation",
+    "category": "Games",
+    "price": 4290,
+    "oldPrice": 4990,
+    "rating": 4.8,
+    "shortSpecs": "Base Game + Expansion | Physical Disc",
+    "description": "Complete open-world action RPG bundle including the Shadow of the Erdtree expansion.",
+    "images": [
+      "/images/products/game-case-collection.jpg",
+      "/images/products/acc-controller.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Popular"],
+    "createdAt": "2026-12-04T07:00:00.000Z"
+  },
+  {
+    "id": "mh-gam-003",
+    "name": "Zelda: Tears of the Kingdom",
+    "brand": "Nintendo",
+    "category": "Games",
+    "price": 4190,
+    "oldPrice": 4799,
+    "rating": 4.9,
+    "shortSpecs": "Nintendo Switch Cartridge | Tested",
+    "description": "Acclaimed open-air adventure across Hyrule's skies and depths. Authentic tested cartridge with original case.",
+    "images": [
+      "/images/products/game-case-collection.jpg",
+      "/images/products/console-handheld.svg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Bestseller"],
+    "createdAt": "2026-12-03T07:00:00.000Z"
+  },
+  {
+    "id": "mh-gam-004",
+    "name": "Forza Horizon 5 (Xbox)",
+    "brand": "Xbox",
+    "category": "Games",
+    "price": 2990,
+    "oldPrice": 3999,
+    "rating": 4.6,
+    "shortSpecs": "Xbox Series X/One | 4K HDR | Smart Delivery",
+    "description": "Open-world motorsport festival featuring hundreds of cars, dynamic seasons, and 60 FPS performance mode.",
+    "images": [
+      "/images/products/game-case-collection.jpg",
+      "/images/products/acc-racing-wheel.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Free Delivery"],
+    "createdAt": "2026-12-02T07:00:00.000Z"
+  },
+  {
+    "id": "mh-gam-005",
+    "name": "Black Myth: Wukong (PS5)",
+    "brand": "PlayStation",
+    "category": "Games",
+    "price": 4490,
+    "oldPrice": 5199,
+    "rating": 4.8,
+    "shortSpecs": "PS5 Physical Disc | Action RPG",
+    "description": "Mythological action RPG physical release with high-speed boss encounters and 60 FPS performance mode.",
+    "images": [
+      "/images/products/game-case-collection.jpg",
+      "/images/products/console-ps-tower.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["New Arrival"],
+    "createdAt": "2026-11-29T07:00:00.000Z"
+  },
+  {
+    "id": "mh-gam-006",
+    "name": "Astro Bot PS5 Physical Edition",
+    "brand": "PlayStation",
+    "category": "Games",
+    "price": 3790,
+    "oldPrice": 4499,
+    "rating": 4.9,
+    "shortSpecs": "DualSense Showcase | Family Platformer",
+    "description": "Award-winning PS5 platformer packed with tactile DualSense adaptive trigger mechanics across 50+ planets.",
+    "images": [
+      "/images/products/game-case-collection.jpg",
+      "/images/products/acc-controller.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Popular"],
+    "createdAt": "2026-11-27T07:00:00.000Z"
+  },
+  {
+    "id": "mh-acc-001",
+    "name": "DualSense Wireless Controller",
+    "brand": "PlayStation",
+    "category": "Accessories",
+    "price": 5499,
+    "oldPrice": 6499,
+    "rating": 4.4,
+    "shortSpecs": "Haptic Feedback | Adaptive Triggers | USB-C",
+    "description": "Official Sony DualSense controller with tactile triggers, built-in mic array, and Bluetooth multi-device pairing.",
+    "images": [
+      "/images/products/acc-controller.jpg",
+      "/images/products/console-ps-tower.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Today's Special", "Bestseller"],
+    "createdAt": "2026-12-05T06:00:00.000Z"
+  },
+  {
+    "id": "mh-acc-002",
+    "name": "Xbox Wireless Controller",
+    "brand": "Xbox",
+    "category": "Accessories",
+    "price": 4490,
+    "oldPrice": 5490,
+    "rating": 4.4,
+    "shortSpecs": "For Xbox & PC | Bluetooth | Textured Grip",
+    "description": "Ergonomic wireless controller with hybrid D-pad, Share button, and seamless Xbox/Windows switching.",
+    "images": [
+      "/images/products/acc-controller.jpg",
+      "/images/products/hero-gear.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Value Pick"],
+    "createdAt": "2026-12-04T06:00:00.000Z"
+  },
+  {
+    "id": "mh-acc-003",
+    "name": "G Pro X Wireless Headset",
+    "brand": "Logitech",
+    "category": "Accessories",
+    "price": 9990,
+    "oldPrice": 12990,
+    "rating": 4.5,
+    "shortSpecs": "Blue VO!CE Mic | 7.1 Surround | Lightspeed",
+    "description": "Tournament-grade wireless gaming headset with memory foam earpads and broadcast-quality detachable mic.",
+    "images": [
+      "/images/products/accessory-headset.svg",
+      "/images/products/angle-detail.svg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Popular", "Comfort Fit"],
+    "createdAt": "2026-12-03T06:00:00.000Z"
+  },
+  {
+    "id": "mh-acc-004",
+    "name": "G29 Driving Force Racing Wheel",
+    "brand": "Logitech",
+    "category": "Accessories",
+    "price": 29990,
+    "oldPrice": 34990,
+    "rating": 4.5,
+    "shortSpecs": "For PlayStation & PC | Force Feedback | Pedals",
+    "description": "Hand-stitched leather wheel with dual-motor force feedback, stainless paddle shifters, and responsive pedal unit.",
+    "images": [
+      "/images/products/acc-racing-wheel.jpg",
+      "/images/products/console-ps-tower.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Sim Racing"],
+    "createdAt": "2026-12-02T06:00:00.000Z"
+  },
+  {
+    "id": "mh-acc-005",
+    "name": "Z6 II Creator Cage & Mic Kit",
+    "brand": "Nikon",
+    "category": "Accessories",
+    "price": 8490,
+    "oldPrice": 9990,
+    "rating": 4.6,
+    "shortSpecs": "Cold Shoe Rig | Shotgun Mic | Shock Mount",
+    "description": "All-metal camera cage paired with a compact directional condenser mic for stable run-and-gun filmmaking.",
+    "images": [
+      "/images/products/cam-cinema-rig.jpg",
+      "/images/products/cam-mirrorless-black.jpg"
+    ],
+    "stockStatus": "Out of Stock",
+    "tags": ["Limited Stock"],
+    "createdAt": "2026-12-01T06:00:00.000Z"
+  },
+  {
+    "id": "mh-acc-006",
+    "name": "Mechanical Gaming Keyboard 75%",
+    "brand": "Keychron",
+    "category": "Accessories",
+    "price": 8990,
+    "oldPrice": 11990,
+    "rating": 4.7,
+    "shortSpecs": "Hot-Swappable | RGB | Aluminum Body",
+    "description": "Tactile wireless mechanical keyboard with CNC aluminum frame, gasket mount feel, and multi-device Bluetooth.",
+    "images": [
+      "/images/products/acc-keyboard.jpg",
+      "/images/products/hero-gear.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Popular", "Tactile Switches"],
+    "createdAt": "2026-11-30T06:00:00.000Z"
+  },
+  {
+    "id": "mh-acc-007",
+    "name": "RS 4 3-Axis Camera Gimbal",
+    "brand": "DJI",
+    "category": "Accessories",
+    "price": 42990,
+    "oldPrice": 46990,
+    "rating": 4.8,
+    "shortSpecs": "3 kg Payload | Native Vertical | Carbon Axis",
+    "description": "Motorized 3-axis stabilizer supporting full-frame mirrorless setups with automated axis locks and vertical switch.",
+    "images": [
+      "/images/products/cam-cinema-rig.jpg",
+      "/images/products/lens-prime-black.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["For Creators"],
+    "createdAt": "2026-11-28T06:00:00.000Z"
+  },
+  {
+    "id": "mh-acc-008",
+    "name": "DualSense Edge Pro Controller",
+    "brand": "PlayStation",
+    "category": "Accessories",
+    "price": 17990,
+    "oldPrice": 19990,
+    "rating": 4.8,
+    "shortSpecs": "Swappable Sticks | Back Paddles | Carry Case",
+    "description": "Customizable competitive PlayStation controller with adjustable trigger stops, remappable back buttons, and braided USB-C.",
+    "images": [
+      "/images/products/acc-controller.jpg",
+      "/images/products/console-ps-tower.jpg"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Pro Gear"],
+    "createdAt": "2026-11-25T06:00:00.000Z"
+  }
+]

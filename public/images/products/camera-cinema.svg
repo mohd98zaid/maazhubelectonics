@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="32" fill="#F4F4F5"/>
+  <rect x="235" y="160" width="330" height="270" rx="30" fill="#18181B"/>
+  <path d="M295 160V120H505V160" stroke="#27272A" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="400" cy="295" r="98" fill="#09090B" stroke="#52525B" stroke-width="10"/>
+  <circle cx="400" cy="295" r="70" fill="#27272A" stroke="#C6F135" stroke-width="3"/>
+  <rect x="520" y="190" width="24" height="24" rx="6" fill="#EF4444"/>
+  <text x="400" y="510" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#52525B">CINEMA CAMERA</text>
+</svg>

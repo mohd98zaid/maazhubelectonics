@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="32" fill="#F4F4F5"/>
+  <path d="M240 280C240 191.634 311.634 120 400 120C488.366 120 560 191.634 560 280" stroke="#18181B" stroke-width="28" stroke-linecap="round"/>
+  <rect x="200" y="255" width="76" height="145" rx="34" fill="#27272A" stroke="#C6F135" stroke-width="4"/>
+  <rect x="524" y="255" width="76" height="145" rx="34" fill="#27272A" stroke="#C6F135" stroke-width="4"/>
+  <path d="M245 375L320 420" stroke="#3F3F46" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="328" cy="424" r="12" fill="#C6F135"/>
+  <text x="400" y="515" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#52525B">GAMING HEADSET</text>
+</svg>

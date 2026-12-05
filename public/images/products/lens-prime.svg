@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="32" fill="#F4F4F5"/>
+  <rect x="240" y="175" width="320" height="240" rx="36" fill="#18181B"/>
+  <rect x="285" y="175" width="75" height="240" fill="#27272A"/>
+  <rect x="440" y="175" width="32" height="240" fill="#3F3F46"/>
+  <rect x="556" y="210" width="16" height="170" rx="8" fill="#C6F135"/>
+  <ellipse cx="240" cy="295" rx="36" ry="118" fill="#09090B" stroke="#3F3F46" stroke-width="8"/>
+  <ellipse cx="240" cy="295" rx="22" ry="74" fill="#27272A"/>
+  <text x="400" y="510" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#52525B">PRIME LENS</text>
+</svg>

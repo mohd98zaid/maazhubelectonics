@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="32" fill="#F4F4F5"/>
+  <rect x="190" y="210" width="420" height="200" rx="70" fill="#18181B"/>
+  <circle cx="290" cy="290" r="44" fill="#27272A" stroke="#3F3F46" stroke-width="4"/>
+  <circle cx="510" cy="290" r="44" fill="#27272A" stroke="#3F3F46" stroke-width="4"/>
+  <circle cx="510" cy="264" r="9" fill="#C6F135"/>
+  <circle cx="536" cy="290" r="9" fill="#FFFFFF"/>
+  <circle cx="484" cy="290" r="9" fill="#FFFFFF"/>
+  <circle cx="510" cy="316" r="9" fill="#FFFFFF"/>
+  <rect x="372" y="268" width="56" height="36" rx="10" fill="#27272A" stroke="#C6F135" stroke-width="2"/>
+  <text x="400" y="510" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#52525B">WIRELESS CONTROLLER</text>
+</svg>

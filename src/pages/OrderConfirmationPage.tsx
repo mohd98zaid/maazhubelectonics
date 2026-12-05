@@ -1,0 +1,138 @@
+import { CheckCircle2, MessageCircle, ShoppingBag } from 'lucide-react';
+import { Link, useLocation, useParams } from 'react-router-dom';
+import { EmptyState, OrderSummaryCard, PageMeta } from '@/components/common';
+import { PageShell } from '@/components/layout';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { getOrderById } from '@/lib/orderService';
+import { siteConfig } from '@/lib/site';
+import { openOrderWhatsApp } from '@/lib/whatsapp';
+
+interface ConfirmationLocationState {
+  popupBlocked?: boolean;
+}
+
+/**
+ * Post-order confirmation screen displaying Order ID, summary, WhatsApp retry button,
+ * and next-step guidance.
+ */
+export function OrderConfirmationPage() {
+  const { orderId } = useParams<{ orderId: string }>();
+  const location = useLocation();
+  const state = (location.state as ConfirmationLocationState | null) ?? null;
+
+  const order = orderId ? getOrderById(orderId) : undefined;
+
+  if (!order) {
+    return (
+      <PageShell>
+        <PageMeta title={`Order Not Found — ${siteConfig.name}`} />
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+          <EmptyState
+            icon={<ShoppingBag className="size-7" aria-hidden="true" />}
+            title="Order not found"
+            description="We could not locate this order on this browser. Browse our catalog to place a new WhatsApp order."
+            action={
+              <Button asChild>
+                <Link to="/products">Continue Shopping</Link>
+              </Button>
+            }
+          />
+        </div>
+      </PageShell>
+    );
+  }
+
+  return (
+    <PageShell>
+      <PageMeta
+        title={`Order ${order.orderId} Confirmed — ${siteConfig.name}`}
+        description={`WhatsApp order ${order.orderId} confirmation on MaazHub.`}
+      />
+
+      <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
+        <section className="rounded-card-lg border border-border bg-surface p-6 text-center sm:p-8">
+          <div className="mb-4 flex justify-center">
+            <div className="inline-flex size-16 items-center justify-center rounded-pill bg-lime text-on-lime">
+              <CheckCircle2 className="size-8" aria-hidden="true" />
+            </div>
+          </div>
+          <Badge variant="secondary" className="mb-3">
+            Order ID: {order.orderId}
+          </Badge>
+          <h1 className="text-h1 font-bold text-text-primary">
+            Order Saved! Send on WhatsApp
+          </h1>
+          <p className="mx-auto mt-2 max-w-xl text-body text-text-secondary">
+            Thank you, <span className="font-semibold text-text-primary">{order.customerName}</span>. Our seller will contact you on WhatsApp to confirm final pricing, payment method, and delivery timing.
+          </p>
+
+          {state?.popupBlocked ? (
+            <p className="mx-auto mt-4 max-w-lg rounded-input border border-lime/50 bg-surface-raised px-4 py-3 text-sm text-lime">
+              Your browser blocked the WhatsApp popup window. Tap &ldquo;Open WhatsApp Again&rdquo; below to send your order message.
+            </p>
+          ) : null}
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Button
+              type="button"
+              size="lg"
+              onClick={() => openOrderWhatsApp(order)}
+            >
+              <MessageCircle aria-hidden="true" />
+              Open WhatsApp Again
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/products">Continue Shopping</Link>
+            </Button>
+          </div>
+        </section>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <section className="space-y-3 rounded-card-lg border border-border bg-surface p-6">
+            <h2 className="text-h3 font-semibold text-text-primary">
+              Customer Details
+            </h2>
+            <dl className="space-y-2 text-sm">
+              <div className="flex justify-between gap-2">
+                <dt className="text-text-secondary">Name</dt>
+                <dd className="font-medium text-text-primary">{order.customerName}</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-text-secondary">Phone</dt>
+                <dd className="font-medium text-text-primary">{order.phone}</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-text-secondary">City</dt>
+                <dd className="font-medium text-text-primary">{order.city}</dd>
+              </div>
+              <div>
+                <dt className="text-text-secondary">Address</dt>
+                <dd className="mt-0.5 font-medium text-text-primary">
+                  {order.fullAddress}
+                </dd>
+              </div>
+              {order.note ? (
+                <div>
+                  <dt className="text-text-secondary">Note</dt>
+                  <dd className="mt-0.5 text-text-primary">{order.note}</dd>
+                </div>
+              ) : null}
+            </dl>
+          </section>
+
+          <OrderSummaryCard
+            items={order.items.map((item) => ({
+              id: item.productId,
+              name: item.name,
+              price: item.price,
+              quantity: item.quantity,
+            }))}
+            subtotal={order.total}
+            total={order.total}
+          />
+        </div>
+      </div>
+    </PageShell>
+  );
+}
