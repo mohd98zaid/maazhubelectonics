@@ -59,6 +59,7 @@ export function MobileTabBar({ className }: MobileTabBarProps) {
             <li key={item.to}>
               <Link
                 to={item.to}
+                onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
                 className={cn(
                   'relative flex min-h-11 min-w-12 flex-col items-center justify-center gap-0.5 rounded-pill px-3 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   active

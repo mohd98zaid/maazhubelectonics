@@ -30,4 +30,5 @@ export {
   type QuickViewDialogProps,
 } from './QuickViewDialog';
 export { RatingStars, type RatingStarsProps } from './RatingStars';
+export { ScrollToTop } from './ScrollToTop';
 export { ToastProvider, type ToastProviderProps } from './ToastProvider';

@@ -227,6 +227,7 @@ export function ProductsPage() {
       params.set('page', String(nextPage));
     }
     setSearchParams(params, { replace: true });
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   };
 
   const handleClearAll = () => {

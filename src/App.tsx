@@ -1,5 +1,5 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
-import { ToastProvider } from '@/components/common';
+import { ScrollToTop, ToastProvider } from '@/components/common';
 import { AboutPage } from '@/pages/AboutPage';
 import { AdminPage } from '@/pages/AdminPage';
 import { CartPage } from '@/pages/CartPage';
@@ -18,6 +18,7 @@ export function App() {
   return (
     <ToastProvider>
       <HashRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/products" element={<ProductsPage />} />

@@ -49,7 +49,10 @@ export function QuickViewDialog({
         onOpenChange(nextOpen);
       }}
     >
-      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-card-lg border-border bg-surface p-6 text-text-primary sm:max-w-3xl">
+      <DialogContent
+        key={product.id}
+        className="max-h-[90vh] overflow-y-auto rounded-card-lg border-border bg-surface p-6 text-text-primary sm:max-w-3xl"
+      >
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{product.brand}</Badge>

@@ -26,6 +26,7 @@ export function Navbar({ className }: NavbarProps) {
     const trimmed = searchValue.trim();
     setSearchOpen(false);
     navigate(trimmed ? `/products?q=${encodeURIComponent(trimmed)}` : '/products');
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   };
 
   return (
@@ -49,6 +50,7 @@ export function Navbar({ className }: NavbarProps) {
               <Link
                 key={item.label}
                 to={item.href}
+                onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
                 className={cn(
                   'rounded-pill px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isActive

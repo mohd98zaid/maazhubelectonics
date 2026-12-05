@@ -63,6 +63,7 @@ export function Footer({ className }: FooterProps) {
                       ) : (
                         <Link
                           to={item.href}
+                          onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
                           className="rounded-sm transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           {item.label}

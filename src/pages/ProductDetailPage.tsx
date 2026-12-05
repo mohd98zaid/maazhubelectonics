@@ -36,6 +36,10 @@ import { useCartStore } from '@/store/cartStore';
  */
 export function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
+  return <ProductDetailView key={id ?? 'missing'} id={id} />;
+}
+
+function ProductDetailView({ id }: { id?: string }) {
   const { products } = useCatalog();
   const addItem = useCartStore((state) => state.addItem);
   const { showToast } = useToast();
