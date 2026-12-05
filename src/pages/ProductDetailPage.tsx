@@ -70,7 +70,7 @@ export function ProductDetailPage() {
   const images =
     product.images.length > 0
       ? product.images
-      : ['/images/products/angle-detail.svg'];
+      : ['./images/products/angle-detail.svg'];
   const activeImage = images[selectedImageIdx] ?? images[0];
   const isOutOfStock = product.stockStatus === 'Out of Stock';
 

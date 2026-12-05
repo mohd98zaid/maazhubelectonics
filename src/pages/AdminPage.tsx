@@ -56,11 +56,11 @@ import {
 } from '@/types/store';
 
 const CATEGORY_DEFAULT_IMAGE: Record<ProductCategory, string> = {
-  Cameras: '/images/products/cam-mirrorless-black.jpg',
-  Lenses: '/images/products/lens-prime-black.jpg',
-  Consoles: '/images/products/console-ps-tower.jpg',
-  Games: '/images/products/game-case-collection.jpg',
-  Accessories: '/images/products/acc-controller.jpg',
+  Cameras: './images/products/cam-mirrorless-black.jpg',
+  Lenses: './images/products/lens-prime-black.jpg',
+  Consoles: './images/products/console-ps-tower.jpg',
+  Games: './images/products/game-case-collection.jpg',
+  Accessories: './images/products/acc-controller.jpg',
 };
 
 const ADMIN_SESSION_KEY = 'maazhub_admin_unlocked';

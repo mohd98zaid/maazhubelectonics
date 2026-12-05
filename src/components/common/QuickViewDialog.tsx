@@ -37,7 +37,7 @@ export function QuickViewDialog({
   if (!product) return null;
 
   const isOutOfStock = product.stockStatus === 'Out of Stock';
-  const imageSrc = product.images[0] ?? '/images/products/angle-detail.svg';
+  const imageSrc = product.images[0] ?? './images/products/angle-detail.svg';
 
   return (
     <Dialog

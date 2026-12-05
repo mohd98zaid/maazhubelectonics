@@ -186,7 +186,7 @@ export function HomePage() {
                   className="block overflow-hidden rounded-card border border-border bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <img
-                    src="/images/products/hero-gear.jpg"
+                    src="./images/products/hero-gear.jpg"
                     alt={`${heroProduct.brand} ${heroProduct.name} and gaming controller`}
                     className="h-64 w-full object-cover lg:w-80"
                   />

@@ -86,7 +86,7 @@ export function CartPage() {
             <div className="space-y-4 lg:col-span-8">
               {enrichedItems.map(({ cartItem, product, lineTotal }) => {
                 const imageSrc =
-                  product.images[0] ?? '/images/products/angle-detail.svg';
+                  product.images[0] ?? './images/products/angle-detail.svg';
                 return (
                   <article
                     key={product.id}

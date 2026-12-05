@@ -28,7 +28,7 @@ export function ProductCard({
 }: ProductCardProps) {
   const isOutOfStock = product.stockStatus === 'Out of Stock';
   const discount = getDiscountPercent(product.price, product.oldPrice);
-  const imageSrc = product.images[0] ?? '/images/products/angle-detail.svg';
+  const imageSrc = product.images[0] ?? './images/products/angle-detail.svg';
 
   return (
     <article
