@@ -98,7 +98,7 @@ const INITIAL_FORM: ProductFormState = {
  * exporting/importing catalog JSON, and tracking local WhatsApp orders.
  */
 export function AdminPage() {
-  const { sellerProducts } = useCatalog();
+  const { products, sellerProducts } = useCatalog();
   const { orders } = useOrders();
   const { showToast } = useToast();
 
@@ -109,6 +109,9 @@ export function AdminPage() {
   const [passcodeInput, setPasscodeInput] = useState('');
   const [passcodeError, setPasscodeError] = useState('');
 
+  const [formMode, setFormMode] = useState<'basic' | 'all'>('all');
+  const [catalogScope, setCatalogScope] = useState<'seller' | 'all'>('all');
+  const [catalogSearch, setCatalogSearch] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<ProductFormState>(INITIAL_FORM);
   const [formError, setFormError] = useState('');
@@ -174,25 +177,39 @@ export function AdminPage() {
     const numericPrice = Number(form.price);
     const numericOldPrice = form.oldPrice.trim() ? Number(form.oldPrice) : undefined;
     const numericRating = Number(form.rating);
+    const trimmedDesc = form.description.trim();
 
     if (
       form.name.trim().length < 2 ||
-      form.brand.trim().length < 2 ||
       !Number.isFinite(numericPrice) ||
       numericPrice <= 0 ||
-      form.shortSpecs.trim().length < 2 ||
-      form.description.trim().length < 4
+      trimmedDesc.length < 4
     ) {
       setFormError(
-        'Please complete name, brand, valid INR price, short specs, and description.',
+        'Please complete Product Name, a valid INR Price, and Description.',
       );
       return;
     }
 
+    if (
+      formMode === 'all' &&
+      (form.brand.trim().length < 2 || form.shortSpecs.trim().length < 2)
+    ) {
+      setFormError(
+        'Please complete Brand and Short Specs (or switch to Product & Description mode).',
+      );
+      return;
+    }
+
+    const derivedBrand = form.brand.trim() || siteConfig.name;
+    const derivedSpecs =
+      form.shortSpecs.trim() ||
+      (trimmedDesc.length > 65 ? `${trimmedDesc.slice(0, 62)}...` : trimmedDesc);
+
     setFormError('');
     const payload = {
       name: form.name.trim(),
-      brand: form.brand.trim(),
+      brand: derivedBrand,
       category: form.category,
       price: Math.round(numericPrice),
       oldPrice:
@@ -203,8 +220,8 @@ export function AdminPage() {
         Number.isFinite(numericRating) && numericRating >= 1 && numericRating <= 5
           ? Number(numericRating.toFixed(1))
           : 4.5,
-      shortSpecs: form.shortSpecs.trim(),
-      description: form.description.trim(),
+      shortSpecs: derivedSpecs,
+      description: trimmedDesc,
       images:
         form.images.length > 0
           ? form.images
@@ -417,7 +434,7 @@ export function AdminPage() {
                   value="products"
                   className="min-h-10 rounded-pill px-5 data-[state=active]:bg-lime data-[state=active]:text-on-lime"
                 >
-                  Products ({sellerProducts.length} added)
+                  Products ({products.length})
                 </TabsTrigger>
                 <TabsTrigger
                   value="orders"
@@ -433,23 +450,57 @@ export function AdminPage() {
                   onSubmit={handleProductSubmit}
                   className="space-y-5 rounded-card-lg border border-border bg-surface p-6"
                 >
-                  <div className="flex items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-h3 font-semibold text-text-primary">
-                      {editingId ? 'Edit Seller Product' : 'Add New Product'}
+                      {editingId ? 'Edit Product' : 'Add New Product'}
                     </h2>
-                    {editingId ? (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => {
-                          setEditingId(null);
-                          setForm(INITIAL_FORM);
-                        }}
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div
+                        role="group"
+                        aria-label="Product form fields mode"
+                        className="inline-flex rounded-pill border border-border bg-surface-raised p-1"
                       >
-                        Cancel Edit
-                      </Button>
-                    ) : null}
+                        <button
+                          type="button"
+                          onClick={() => setFormMode('basic')}
+                          aria-pressed={formMode === 'basic'}
+                          className={
+                            formMode === 'basic'
+                              ? 'min-h-9 rounded-pill bg-lime px-3.5 text-xs font-semibold text-on-lime'
+                              : 'min-h-9 rounded-pill px-3.5 text-xs font-medium text-text-secondary hover:text-text-primary'
+                          }
+                        >
+                          Product &amp; Description
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setFormMode('all')}
+                          aria-pressed={formMode === 'all'}
+                          className={
+                            formMode === 'all'
+                              ? 'min-h-9 rounded-pill bg-lime px-3.5 text-xs font-semibold text-on-lime'
+                              : 'min-h-9 rounded-pill px-3.5 text-xs font-medium text-text-secondary hover:text-text-primary'
+                          }
+                        >
+                          All Fields
+                        </button>
+                      </div>
+
+                      {editingId ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            setEditingId(null);
+                            setForm(INITIAL_FORM);
+                          }}
+                        >
+                          Cancel Edit
+                        </Button>
+                      ) : null}
+                    </div>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -465,17 +516,19 @@ export function AdminPage() {
                       />
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label htmlFor="prod-brand" className="text-caption font-medium text-text-secondary">
-                        Brand *
-                      </label>
-                      <Input
-                        id="prod-brand"
-                        value={form.brand}
-                        onChange={(e) => setForm({ ...form, brand: e.target.value })}
-                        placeholder="e.g. Sony"
-                      />
-                    </div>
+                    {formMode === 'all' ? (
+                      <div className="space-y-1.5">
+                        <label htmlFor="prod-brand" className="text-caption font-medium text-text-secondary">
+                          Brand *
+                        </label>
+                        <Input
+                          id="prod-brand"
+                          value={form.brand}
+                          onChange={(e) => setForm({ ...form, brand: e.target.value })}
+                          placeholder="e.g. Sony"
+                        />
+                      </div>
+                    ) : null}
 
                     <div className="space-y-1.5">
                       <label htmlFor="prod-category" className="text-caption font-medium text-text-secondary">
@@ -517,74 +570,78 @@ export function AdminPage() {
                       />
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label htmlFor="prod-old-price" className="text-caption font-medium text-text-secondary">
-                        Old Price (Optional INR)
-                      </label>
-                      <Input
-                        id="prod-old-price"
-                        type="number"
-                        min={1}
-                        value={form.oldPrice}
-                        onChange={(e) => setForm({ ...form, oldPrice: e.target.value })}
-                        placeholder="e.g. 169990"
-                      />
-                    </div>
+                    {formMode === 'all' ? (
+                      <>
+                        <div className="space-y-1.5">
+                          <label htmlFor="prod-old-price" className="text-caption font-medium text-text-secondary">
+                            Old Price (Optional INR)
+                          </label>
+                          <Input
+                            id="prod-old-price"
+                            type="number"
+                            min={1}
+                            value={form.oldPrice}
+                            onChange={(e) => setForm({ ...form, oldPrice: e.target.value })}
+                            placeholder="e.g. 169990"
+                          />
+                        </div>
 
-                    <div className="space-y-1.5">
-                      <label htmlFor="prod-stock" className="text-caption font-medium text-text-secondary">
-                        Stock Status
-                      </label>
-                      <Select
-                        value={form.stockStatus}
-                        onValueChange={(value) =>
-                          setForm({ ...form, stockStatus: value as StockStatus })
-                        }
-                      >
-                        <SelectTrigger
-                          id="prod-stock"
-                          className="h-11 w-full rounded-input border-border bg-surface-raised text-text-primary"
-                        >
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent className="border-border bg-surface-raised text-text-primary">
-                          {STOCK_STATUSES.map((status) => (
-                            <SelectItem key={status} value={status}>
-                              {status}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
+                        <div className="space-y-1.5">
+                          <label htmlFor="prod-stock" className="text-caption font-medium text-text-secondary">
+                            Stock Status
+                          </label>
+                          <Select
+                            value={form.stockStatus}
+                            onValueChange={(value) =>
+                              setForm({ ...form, stockStatus: value as StockStatus })
+                            }
+                          >
+                            <SelectTrigger
+                              id="prod-stock"
+                              className="h-11 w-full rounded-input border-border bg-surface-raised text-text-primary"
+                            >
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="border-border bg-surface-raised text-text-primary">
+                              {STOCK_STATUSES.map((status) => (
+                                <SelectItem key={status} value={status}>
+                                  {status}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
 
-                    <div className="space-y-1.5">
-                      <label htmlFor="prod-rating" className="text-caption font-medium text-text-secondary">
-                        Rating (1–5)
-                      </label>
-                      <Input
-                        id="prod-rating"
-                        type="number"
-                        step="0.1"
-                        min={1}
-                        max={5}
-                        value={form.rating}
-                        onChange={(e) => setForm({ ...form, rating: e.target.value })}
-                      />
-                    </div>
+                        <div className="space-y-1.5">
+                          <label htmlFor="prod-rating" className="text-caption font-medium text-text-secondary">
+                            Rating (1–5)
+                          </label>
+                          <Input
+                            id="prod-rating"
+                            type="number"
+                            step="0.1"
+                            min={1}
+                            max={5}
+                            value={form.rating}
+                            onChange={(e) => setForm({ ...form, rating: e.target.value })}
+                          />
+                        </div>
 
-                    <div className="space-y-1.5 sm:col-span-2">
-                      <label htmlFor="prod-specs" className="text-caption font-medium text-text-secondary">
-                        Short Specs *
-                      </label>
-                      <Input
-                        id="prod-specs"
-                        value={form.shortSpecs}
-                        onChange={(e) =>
-                          setForm({ ...form, shortSpecs: e.target.value })
-                        }
-                        placeholder="e.g. 33 MP Full-Frame | AI AF | Compact Body"
-                      />
-                    </div>
+                        <div className="space-y-1.5 sm:col-span-2">
+                          <label htmlFor="prod-specs" className="text-caption font-medium text-text-secondary">
+                            Short Specs *
+                          </label>
+                          <Input
+                            id="prod-specs"
+                            value={form.shortSpecs}
+                            onChange={(e) =>
+                              setForm({ ...form, shortSpecs: e.target.value })
+                            }
+                            placeholder="e.g. 33 MP Full-Frame | AI AF | Compact Body"
+                          />
+                        </div>
+                      </>
+                    ) : null}
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -605,17 +662,19 @@ export function AdminPage() {
                     </div>
 
                     <div className="space-y-3">
-                      <div className="space-y-1.5">
-                        <label htmlFor="prod-tags" className="text-caption font-medium text-text-secondary">
-                          Tags (comma-separated)
-                        </label>
-                        <Input
-                          id="prod-tags"
-                          value={form.tags}
-                          onChange={(e) => setForm({ ...form, tags: e.target.value })}
-                          placeholder="Limited Stock, Bestseller"
-                        />
-                      </div>
+                      {formMode === 'all' ? (
+                        <div className="space-y-1.5">
+                          <label htmlFor="prod-tags" className="text-caption font-medium text-text-secondary">
+                            Tags (comma-separated)
+                          </label>
+                          <Input
+                            id="prod-tags"
+                            value={form.tags}
+                            onChange={(e) => setForm({ ...form, tags: e.target.value })}
+                            placeholder="Limited Stock, Bestseller"
+                          />
+                        </div>
+                      ) : null}
 
                       <div className="space-y-1.5">
                         <label htmlFor="prod-images" className="text-caption font-medium text-text-secondary">
@@ -677,67 +736,126 @@ export function AdminPage() {
                   </Button>
                 </form>
 
-                {/* Seller Products List */}
+                {/* Catalog Products List */}
                 <section className="space-y-4">
-                  <h2 className="text-h3 font-semibold text-text-primary">
-                    Seller-Added Products ({sellerProducts.length})
-                  </h2>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setCatalogScope('all')}
+                        aria-pressed={catalogScope === 'all'}
+                        className={
+                          catalogScope === 'all'
+                            ? 'min-h-10 rounded-pill bg-lime px-4 text-xs font-semibold text-on-lime'
+                            : 'min-h-10 rounded-pill border border-border bg-surface px-4 text-xs font-medium text-text-secondary hover:text-text-primary'
+                        }
+                      >
+                        All Products ({products.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCatalogScope('seller')}
+                        aria-pressed={catalogScope === 'seller'}
+                        className={
+                          catalogScope === 'seller'
+                            ? 'min-h-10 rounded-pill bg-lime px-4 text-xs font-semibold text-on-lime'
+                            : 'min-h-10 rounded-pill border border-border bg-surface px-4 text-xs font-medium text-text-secondary hover:text-text-primary'
+                        }
+                      >
+                        Added / Edited ({sellerProducts.length})
+                      </button>
+                    </div>
 
-                  {sellerProducts.length === 0 ? (
-                    <p className="rounded-card border border-border bg-surface p-6 text-body text-text-secondary">
-                      No seller products added in this browser yet. Use the form above or Import Products to add items.
-                    </p>
-                  ) : (
-                    <div className="space-y-3">
-                      {sellerProducts.map((product) => (
-                        <div
-                          key={product.id}
-                          className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
-                        >
-                          <div className="flex items-center gap-4">
-                            <img
-                              src={product.images[0]}
-                              alt={product.name}
-                              className="size-16 shrink-0 rounded-input border border-border object-cover"
-                            />
-                            <div className="space-y-0.5">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <p className="font-semibold text-text-primary">
-                                  {product.name}
+                    <Input
+                      type="search"
+                      value={catalogSearch}
+                      onChange={(e) => setCatalogSearch(e.target.value)}
+                      placeholder="Filter catalog products..."
+                      aria-label="Filter catalog products"
+                      className="sm:max-w-xs"
+                    />
+                  </div>
+
+                  {(() => {
+                    const sourceList =
+                      catalogScope === 'seller' ? sellerProducts : products;
+                    const q = catalogSearch.trim().toLowerCase();
+                    const visibleList = q
+                      ? sourceList.filter((item) =>
+                          `${item.name} ${item.brand} ${item.category} ${item.description}`
+                            .toLowerCase()
+                            .includes(q),
+                        )
+                      : sourceList;
+
+                    if (visibleList.length === 0) {
+                      return (
+                        <p className="rounded-card border border-border bg-surface p-6 text-body text-text-secondary">
+                          {catalogScope === 'seller'
+                            ? 'No seller products added or edited in this browser yet. Switch to All Products to edit any catalog item, or use the form above to add one.'
+                            : 'No matching products found.'}
+                        </p>
+                      );
+                    }
+
+                    return (
+                      <div className="space-y-3">
+                        {visibleList.map((product) => (
+                          <div
+                            key={product.id}
+                            className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+                          >
+                            <div className="flex items-center gap-4">
+                              <img
+                                src={product.images[0]}
+                                alt={product.name}
+                                className="size-16 shrink-0 rounded-input border border-border object-cover"
+                              />
+                              <div className="space-y-0.5">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <p className="font-semibold text-text-primary">
+                                    {product.name}
+                                  </p>
+                                  <Badge variant="secondary">{product.category}</Badge>
+                                  <Badge variant="outline">{product.stockStatus}</Badge>
+                                  {product.source === 'seller' ? (
+                                    <Badge>Edited / Added</Badge>
+                                  ) : null}
+                                </div>
+                                <p className="text-caption text-text-secondary">
+                                  {product.brand} &bull; {formatINR(product.price)}
                                 </p>
-                                <Badge variant="secondary">{product.category}</Badge>
-                                <Badge variant="outline">{product.stockStatus}</Badge>
+                                <p className="line-clamp-1 text-caption text-text-muted">
+                                  {product.description}
+                                </p>
                               </div>
-                              <p className="text-caption text-text-secondary">
-                                {product.brand} &bull; {formatINR(product.price)}
-                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() => startEdit(product)}
+                              >
+                                <Pencil aria-hidden="true" />
+                                Edit
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="destructive"
+                                size="sm"
+                                onClick={() => handleDelete(product)}
+                              >
+                                <Trash2 aria-hidden="true" />
+                                Delete
+                              </Button>
                             </div>
                           </div>
-
-                          <div className="flex items-center gap-2">
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              onClick={() => startEdit(product)}
-                            >
-                              <Pencil aria-hidden="true" />
-                              Edit
-                            </Button>
-                            <Button
-                              type="button"
-                              variant="destructive"
-                              size="sm"
-                              onClick={() => handleDelete(product)}
-                            >
-                              <Trash2 aria-hidden="true" />
-                              Delete
-                            </Button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                        ))}
+                      </div>
+                    );
+                  })()}
                 </section>
               </TabsContent>
 

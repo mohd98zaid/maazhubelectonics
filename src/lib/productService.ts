@@ -7,6 +7,7 @@ import {
 } from '@/types/store';
 
 const SELLER_PRODUCTS_KEY = 'maazhub_seller_products_v1';
+const DELETED_BASE_IDS_KEY = 'maazhub_deleted_base_ids_v1';
 export const PRODUCTS_UPDATED_EVENT = 'maazhub:products-updated';
 
 function emitProductsUpdated(): void {
@@ -59,6 +60,26 @@ function writeSellerProductsToStorage(products: Product[]): void {
   emitProductsUpdated();
 }
 
+function readDeletedBaseIds(): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(DELETED_BASE_IDS_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === 'string')
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeDeletedBaseIds(ids: string[]): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(DELETED_BASE_IDS_KEY, JSON.stringify(ids));
+  emitProductsUpdated();
+}
+
 export function getBaseProducts(): Product[] {
   return (baseProductsData as Product[]).map((item) => ({
     ...item,
@@ -74,18 +95,23 @@ export function listSellerProducts(): Product[] {
 
 /**
  * Loads base products from src/data/products.json and merges seller products
- * stored in localStorage. Designed to be swapped with an API repository later.
+ * and overrides stored in localStorage. Designed to be swapped with an API repository later.
  */
 export function listProducts(): Product[] {
   const base = getBaseProducts();
   const seller = readSellerProductsFromStorage();
+  const deletedIds = new Set(readDeletedBaseIds());
   const byId = new Map<string, Product>();
 
   for (const item of base) {
-    byId.set(item.id, item);
+    if (!deletedIds.has(item.id)) {
+      byId.set(item.id, item);
+    }
   }
   for (const item of seller) {
-    byId.set(item.id, item);
+    if (!deletedIds.has(item.id)) {
+      byId.set(item.id, item);
+    }
   }
 
   return Array.from(byId.values());
@@ -110,32 +136,62 @@ export function saveSellerProduct(
   return newProduct;
 }
 
+/**
+ * Updates an existing seller product, or stores an override for a base catalog product.
+ */
 export function updateSellerProduct(
   id: string,
   updates: Omit<Product, 'id' | 'createdAt' | 'source'>,
 ): Product | null {
   const existing = readSellerProductsFromStorage();
   const idx = existing.findIndex((item) => item.id === id);
-  if (idx === -1) return null;
+  if (idx !== -1) {
+    const updated: Product = {
+      ...existing[idx],
+      ...updates,
+      id,
+      source: 'seller',
+    };
+    const next = [...existing];
+    next[idx] = updated;
+    writeSellerProductsToStorage(next);
+    return updated;
+  }
 
-  const updated: Product = {
-    ...existing[idx],
+  const baseMatch = getBaseProducts().find((item) => item.id === id);
+  if (!baseMatch) return null;
+
+  const overrideProduct: Product = {
+    ...baseMatch,
     ...updates,
     id,
     source: 'seller',
   };
-  const next = [...existing];
-  next[idx] = updated;
-  writeSellerProductsToStorage(next);
-  return updated;
+  writeSellerProductsToStorage([overrideProduct, ...existing]);
+  return overrideProduct;
 }
 
+/**
+ * Removes a seller-added product/override, or hides a base product from the active catalog.
+ */
 export function deleteSellerProduct(id: string): boolean {
   const existing = readSellerProductsFromStorage();
   const next = existing.filter((item) => item.id !== id);
-  if (next.length === existing.length) return false;
-  writeSellerProductsToStorage(next);
-  return true;
+  const removedSeller = next.length !== existing.length;
+  if (removedSeller) {
+    writeSellerProductsToStorage(next);
+  }
+
+  const isBase = getBaseProducts().some((item) => item.id === id);
+  if (isBase) {
+    const deletedIds = readDeletedBaseIds();
+    if (!deletedIds.includes(id)) {
+      writeDeletedBaseIds([...deletedIds, id]);
+    }
+    return true;
+  }
+
+  return removedSeller;
 }
 
 export function exportMergedCatalogJson(): string {
@@ -184,7 +240,6 @@ export function importCatalogJson(rawJson: string): {
       importedCount += 1;
     }
 
-    // If all items matched base or were new, still allow importing if user uploaded an entire modified catalog
     if (importedCount === 0) {
       return {
         importedCount: 0,
